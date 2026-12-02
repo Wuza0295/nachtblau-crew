@@ -310,6 +310,7 @@ else
 fi
 grep -q 'runner: ubuntu-24.04-arm' "$WF_ROOT" && grep -q 'matrix.runner' "$WF_ROOT" && ok "Asahi build uses native ARM runner" || bad "Asahi build runner architecture"
 grep -q 'SILK_UPSTREAM_NVIDIA_PROP=ghcr.io/ublue-os/bazzite-nvidia:stable' "$ROOT/silk.env" && ok "legacy NVIDIA uses supported Bazzite base" || bad "legacy NVIDIA upstream base"
+grep -q "if: github.event_name != 'pull_request'" "$WF_ROOT" && ok "PR checks skip optional publish-only rechunk" || bad "optional rechunk is not skipped for PR checks"
 
 echo "== app-aliases.json =="
 if jq -e '.steam == "com.valvesoftware.Steam"' "$ROOT/system_files/usr/share/silk/app-aliases.json" >/dev/null; then

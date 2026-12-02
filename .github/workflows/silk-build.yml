@@ -94,6 +94,7 @@ jobs:
         run: just build ${IMAGE_NAME} ${DEFAULT_TAG} ${{ matrix.base_image }}
 
       - name: Rechunk with rpm-ostree
+        if: github.event_name != 'pull_request'
         continue-on-error: true
         run: just ostree-rechunk ${IMAGE_NAME} ${DEFAULT_TAG}
 
