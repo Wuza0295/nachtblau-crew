@@ -41,19 +41,25 @@ jobs:
   build_push:
     name: Build ${{ matrix.image_name }}
     needs: offline_tests
-    runs-on: ubuntu-24.04
     strategy:
       fail-fast: false
       matrix:
         include:
           - image_name: silk
+            runner: ubuntu-24.04
             base_image: ghcr.io/ublue-os/aurora:stable
           - image_name: silk-nvidia-open
+            runner: ubuntu-24.04
             base_image: ghcr.io/ublue-os/aurora-nvidia-open:stable
           - image_name: silk-nvidia
-            base_image: ghcr.io/ublue-os/aurora-nvidia:stable
+            runner: ubuntu-24.04
+            # Aurora no longer publishes proprietary legacy NVIDIA variants.
+            # Bazzite is the supported Universal Blue base for Pascal/Maxwell.
+            base_image: ghcr.io/ublue-os/bazzite-nvidia:stable
           - image_name: silk-asahi
+            runner: ubuntu-24.04-arm
             base_image: quay.io/fedora-asahi-remix-atomic-desktops/kinoite:43
+    runs-on: ${{ matrix.runner }}
     permissions:
       contents: read
       packages: write
@@ -88,6 +94,7 @@ jobs:
         run: just build ${IMAGE_NAME} ${DEFAULT_TAG} ${{ matrix.base_image }}
 
       - name: Rechunk with rpm-ostree
+        if: github.event_name != 'pull_request'
         continue-on-error: true
         run: just ostree-rechunk ${IMAGE_NAME} ${DEFAULT_TAG}
 

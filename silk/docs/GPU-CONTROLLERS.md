@@ -11,7 +11,12 @@ Details: [`OUT-OF-BOX.md`](OUT-OF-BOX.md) · Befehl: `silk-ready`
 | **AMD** | `silk:latest` | Sofort (Mesa RADV) |
 | **Intel** | `silk:latest` | Sofort (Mesa ANV / Xe) |
 | **NVIDIA Turing+** (RTX, GTX 16xx+) | `silk-nvidia-open:latest` | Auto-Switch + 1× Reboot |
-| **NVIDIA älter** (GTX 9xx/10xx) | `silk-nvidia:latest` | Auto-Switch + 1× Reboot |
+| **NVIDIA älter** (Pascal/Maxwell, GTX 9xx/10xx) | `silk-nvidia:latest` | Auto-Switch + 1× Reboot; Bazzite proprietary-driver base |
+
+Aurora no longer publishes proprietary legacy-driver images. For Pascal/Maxwell
+hardware Silk therefore builds its legacy variant from the supported
+`ghcr.io/ublue-os/bazzite-nvidia:stable` image; newer Turing+ GPUs use Aurora's
+`nvidia-open` image.
 
 ```bash
 silk-ready           # alles prüfen

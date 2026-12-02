@@ -242,6 +242,34 @@ if grep -qE 'ARG SILK_BASE_IMAGE=ghcr.io/ublue-os/aurora:stable' "$ROOT/Containe
 else
   bad "Containerfile base image default"
 fi
+# Fedora's base already provides tuned-ppd; avoid conflicting or removed packages.
+if grep -qE '^[[:space:]]*power-profiles-daemon[[:space:]]*\\?$' "$ROOT/build_files/01-packages.sh"; then
+  bad "legacy power-profiles-daemon conflicts with Fedora tuned-ppd"
+else
+  ok "no conflicting power-profiles-daemon package"
+fi
+if grep -qE '^[[:space:]]*fuse-exfat[[:space:]]*\\?$' "$ROOT/build_files/01-packages.sh"; then
+  bad "removed fuse-exfat package"
+else
+  ok "no removed fuse-exfat package"
+fi
+grep -q 'systemctl enable tuned-ppd.service' "$ROOT/build_files/05-finalize.sh" \
+  && ok "enable Fedora tuned-ppd power profiles" \
+  || bad "Fedora tuned-ppd power profiles are not enabled"
+# FROM variables must come from global ARGs declared before the first stage.
+if awk '
+  /^[[:space:]]*#/ { next }
+  /^[[:space:]]*ARG[[:space:]]+SILK_BASE_IMAGE=/ { arg_line = NR }
+  /^[[:space:]]*FROM([[:space:]]|$)/ && !first_from {
+    first_from = NR
+    if (!arg_line) exit 1
+  }
+  END { if (!first_from || arg_line >= first_from) exit 1 }
+' "$ROOT/Containerfile"; then
+  ok "SILK_BASE_IMAGE declared globally before first FROM"
+else
+  bad "SILK_BASE_IMAGE must precede first FROM"
+fi
 # Kein Digest-Pin – würde Upstream-Tracking einfrieren
 if grep -qE 'FROM ghcr.io/ublue-os/aurora@sha256:' "$ROOT/Containerfile"; then
   bad "Containerfile must not pin upstream digest"
@@ -275,11 +303,14 @@ else
   bad "Justfile missing --pull=always"
 fi
 WF_ROOT="$(cd "$ROOT/.." && pwd)/.github/workflows/silk-build.yml"
-if [[ -f "$WF_ROOT" ]] && grep -q 'cron:' "$WF_ROOT" && grep -q 'aurora:stable' "$WF_ROOT" && grep -q 'aurora-nvidia-open:stable' "$WF_ROOT"; then
-  ok "root workflow cron + amd/intel + nvidia base pull"
+if [[ -f "$WF_ROOT" ]] && grep -q 'cron:' "$WF_ROOT" && grep -q 'aurora:stable' "$WF_ROOT" && grep -q 'aurora-nvidia-open:stable' "$WF_ROOT" && grep -q 'bazzite-nvidia:stable' "$WF_ROOT"; then
+  ok "root workflow cron + amd/intel + supported nvidia bases"
 else
   bad "root workflow cron/base pull"
 fi
+grep -q 'runner: ubuntu-24.04-arm' "$WF_ROOT" && grep -q 'matrix.runner' "$WF_ROOT" && ok "Asahi build uses native ARM runner" || bad "Asahi build runner architecture"
+grep -q 'SILK_UPSTREAM_NVIDIA_PROP=ghcr.io/ublue-os/bazzite-nvidia:stable' "$ROOT/silk.env" && ok "legacy NVIDIA uses supported Bazzite base" || bad "legacy NVIDIA upstream base"
+grep -q "if: github.event_name != 'pull_request'" "$WF_ROOT" && ok "PR checks skip optional publish-only rechunk" || bad "optional rechunk is not skipped for PR checks"
 
 echo "== app-aliases.json =="
 if jq -e '.steam == "com.valvesoftware.Steam"' "$ROOT/system_files/usr/share/silk/app-aliases.json" >/dev/null; then

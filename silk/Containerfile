@@ -1,3 +1,6 @@
+# Global ARGs are the only ARGs available for FROM substitution.
+ARG SILK_BASE_IMAGE=ghcr.io/ublue-os/aurora:stable
+
 # Allow build scripts to be referenced without being copied into the final image
 FROM scratch AS ctx
 COPY build_files /
@@ -10,7 +13,6 @@ COPY silk.env /system_files/usr/share/silk/silk.env
 # Base-Tag absichtlich floating (:stable), kein Digest-Pin.
 # Täglicher CI-Rebuild + --pull=always liefert laufend Upstream-Updates.
 # Nicht gleichzeitig FROM bazzite – eine KDE-Upstream-Basis.
-ARG SILK_BASE_IMAGE=ghcr.io/ublue-os/aurora:stable
 FROM ${SILK_BASE_IMAGE}
 
 ### [IM]MUTABLE /opt
