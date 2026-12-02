@@ -6,7 +6,7 @@ Silk soll **ohne Basteln** starten: GPU erkennen, Controller stecken, Spielen.
 
 ### 1. Erster Systemstart (`silk-firstboot`)
 - erkennt **AMD / Intel / NVIDIA**
-- wechselt bei NVIDIA **selbst** zum richtigen Image (`silk-nvidia-open` oder `silk-nvidia`)
+- wechselt bei NVIDIA **selbst** zum richtigen Image (`silk-nvidia-open` oder `silk-nvidia`); ältere Pascal/Maxwell-GPUs verwenden die unterstützte Bazzite-Basis
 - ein Reboot – danach passt der Treiber
 - aktiviert **Bluetooth** + Controller-udev
 - setzt User in die Gruppe `input`

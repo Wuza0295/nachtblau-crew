@@ -303,11 +303,13 @@ else
   bad "Justfile missing --pull=always"
 fi
 WF_ROOT="$(cd "$ROOT/.." && pwd)/.github/workflows/silk-build.yml"
-if [[ -f "$WF_ROOT" ]] && grep -q 'cron:' "$WF_ROOT" && grep -q 'aurora:stable' "$WF_ROOT" && grep -q 'aurora-nvidia-open:stable' "$WF_ROOT"; then
-  ok "root workflow cron + amd/intel + nvidia base pull"
+if [[ -f "$WF_ROOT" ]] && grep -q 'cron:' "$WF_ROOT" && grep -q 'aurora:stable' "$WF_ROOT" && grep -q 'aurora-nvidia-open:stable' "$WF_ROOT" && grep -q 'bazzite-nvidia:stable' "$WF_ROOT"; then
+  ok "root workflow cron + amd/intel + supported nvidia bases"
 else
   bad "root workflow cron/base pull"
 fi
+grep -q 'runner: ubuntu-24.04-arm' "$WF_ROOT" && grep -q 'matrix.runner' "$WF_ROOT" && ok "Asahi build uses native ARM runner" || bad "Asahi build runner architecture"
+grep -q 'SILK_UPSTREAM_NVIDIA_PROP=ghcr.io/ublue-os/bazzite-nvidia:stable' "$ROOT/silk.env" && ok "legacy NVIDIA uses supported Bazzite base" || bad "legacy NVIDIA upstream base"
 
 echo "== app-aliases.json =="
 if jq -e '.steam == "com.valvesoftware.Steam"' "$ROOT/system_files/usr/share/silk/app-aliases.json" >/dev/null; then
