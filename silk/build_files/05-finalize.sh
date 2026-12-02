@@ -11,8 +11,10 @@ systemctl enable bluetooth.service 2>/dev/null || true
 # Podman socket für Distrobox/Dev
 systemctl enable podman.socket 2>/dev/null || true
 
-# Leichtgewicht: unnötige Dienste nicht erzwingen; power-profiles an
-systemctl enable power-profiles-daemon.service 2>/dev/null || true
+# Fedora 41+ ships tuned-ppd as the power-profiles-daemon API replacement.
+# Enable the upstream services and avoid installing the conflicting legacy daemon.
+systemctl enable tuned.service 2>/dev/null || true
+systemctl enable tuned-ppd.service 2>/dev/null || true
 
 # Cache aufräumen
 dnf5 clean all

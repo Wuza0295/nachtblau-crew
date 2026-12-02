@@ -18,7 +18,6 @@ dnf5 -y install \
   htop \
   btop \
   lm_sensors \
-  power-profiles-daemon \
   python3 \
   python3-pip \
   kde-cli-tools \
@@ -34,7 +33,6 @@ dnf5 -y install \
   p7zip-plugins \
   ntfs-3g \
   exfatprogs \
-  fuse-exfat \
   udisks2 \
   samba-client \
   cifs-utils \

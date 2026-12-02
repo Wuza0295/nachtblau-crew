@@ -242,6 +242,20 @@ if grep -qE 'ARG SILK_BASE_IMAGE=ghcr.io/ublue-os/aurora:stable' "$ROOT/Containe
 else
   bad "Containerfile base image default"
 fi
+# Fedora's base already provides tuned-ppd; avoid conflicting or removed packages.
+if grep -qE '^[[:space:]]*power-profiles-daemon[[:space:]]*\\?$' "$ROOT/build_files/01-packages.sh"; then
+  bad "legacy power-profiles-daemon conflicts with Fedora tuned-ppd"
+else
+  ok "no conflicting power-profiles-daemon package"
+fi
+if grep -qE '^[[:space:]]*fuse-exfat[[:space:]]*\\?$' "$ROOT/build_files/01-packages.sh"; then
+  bad "removed fuse-exfat package"
+else
+  ok "no removed fuse-exfat package"
+fi
+grep -q 'systemctl enable tuned-ppd.service' "$ROOT/build_files/05-finalize.sh" \
+  && ok "enable Fedora tuned-ppd power profiles" \
+  || bad "Fedora tuned-ppd power profiles are not enabled"
 # FROM variables must come from global ARGs declared before the first stage.
 if awk '
   /^[[:space:]]*#/ { next }
