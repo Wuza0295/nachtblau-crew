@@ -242,6 +242,20 @@ if grep -qE 'ARG SILK_BASE_IMAGE=ghcr.io/ublue-os/aurora:stable' "$ROOT/Containe
 else
   bad "Containerfile base image default"
 fi
+# FROM variables must come from global ARGs declared before the first stage.
+if awk '
+  /^[[:space:]]*#/ { next }
+  /^[[:space:]]*ARG[[:space:]]+SILK_BASE_IMAGE=/ { arg_line = NR }
+  /^[[:space:]]*FROM([[:space:]]|$)/ && !first_from {
+    first_from = NR
+    if (!arg_line) exit 1
+  }
+  END { if (!first_from || arg_line >= first_from) exit 1 }
+' "$ROOT/Containerfile"; then
+  ok "SILK_BASE_IMAGE declared globally before first FROM"
+else
+  bad "SILK_BASE_IMAGE must precede first FROM"
+fi
 # Kein Digest-Pin – würde Upstream-Tracking einfrieren
 if grep -qE 'FROM ghcr.io/ublue-os/aurora@sha256:' "$ROOT/Containerfile"; then
   bad "Containerfile must not pin upstream digest"
