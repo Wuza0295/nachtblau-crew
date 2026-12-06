@@ -174,6 +174,66 @@ function asNumber(value: unknown): number {
   return Number.isFinite(parsed) ? parsed : 0;
 }
 
+const MAX_NEWS_AGE_MS = 14 * 24 * 60 * 60 * 1000;
+const FUTURE_NEWS_TOLERANCE_MS = 60 * 60 * 1000;
+
+function parseFeedDate(value: string, dateOnlyTime: string): number {
+  const iso = /^(\d{4}-\d{2}-\d{2})(?:[T ](\d{2}:\d{2}(?::\d{2}(?:\.\d{1,3})?)?)(Z|[+-]\d{2}:?\d{2})?)?$/i.exec(value);
+  if (iso) {
+    const [, day, time = dateOnlyTime, zone = "Z"] = iso;
+    const midnight = new Date(`${day}T00:00:00Z`);
+    if (!Number.isFinite(midnight.getTime()) || midnight.toISOString().slice(0, 10) !== day || time.startsWith("24:")) {
+      return NaN;
+    }
+    return Date.parse(`${day}T${time}${zone}`);
+  }
+
+  // RSS and the PHP endpoint also use RFC-style dates with an explicit zone.
+  const rfc = /^(?:[A-Za-z]{3},\s+)?(\d{1,2})\s+([A-Za-z]{3})\s+(\d{4})\s+\d{2}:\d{2}(?::\d{2})?\s+(?:[A-Za-z]{1,3}|[+-]\d{4})$/i.exec(value);
+  if (!rfc) return NaN;
+  const [, day, month, year] = rfc;
+  const calendarDate = new Date(`${day} ${month} ${year} 00:00:00 GMT`);
+  if (calendarDate.getUTCDate() !== Number(day)) return NaN;
+  return Date.parse(value);
+}
+
+function hasNoDeadline(endDate: string): boolean {
+  const value = endDate.trim().toLowerCase();
+  return value === "" || value === "n/a";
+}
+
+export function getGiveawayExpiryTime(endDate: string): number | undefined {
+  // Date-only giveaways remain valid throughout the UTC calendar day.
+  const timestamp = parseFeedDate(endDate.trim(), "23:59:59.999");
+  return Number.isFinite(timestamp) ? timestamp : undefined;
+}
+
+export function isGiveawayExpiringSoon(endDate: string, now = Date.now()): boolean {
+  const expiry = getGiveawayExpiryTime(endDate);
+  return expiry !== undefined && expiry > now && expiry <= now + 3 * 24 * 60 * 60 * 1000;
+}
+
+export function filterActiveGames(games: FreeGame[], now = Date.now()): FreeGame[] {
+  return games.filter((game) => {
+    if (game.status?.trim().toLowerCase() !== "active" || typeof game.endDate !== "string") return false;
+    if (hasNoDeadline(game.endDate)) return true;
+    const expiry = getGiveawayExpiryTime(game.endDate);
+    return expiry !== undefined && expiry > now;
+  });
+}
+
+export function filterCurrentArticles(
+  articles: NewsArticle[],
+  now = Date.now(),
+  maxAgeMs = MAX_NEWS_AGE_MS
+): NewsArticle[] {
+  return articles
+    .map((article) => ({ article, publishedAt: parseFeedDate(article.pubDate?.trim() ?? "", "00:00:00") }))
+    .filter(({ publishedAt }) => publishedAt >= now - maxAgeMs && publishedAt <= now + FUTURE_NEWS_TOLERANCE_MS)
+    .sort((a, b) => b.publishedAt - a.publishedAt)
+    .map(({ article, publishedAt }) => ({ ...article, pubDate: new Date(publishedAt).toISOString() }));
+}
+
 export function decodeEntities(text: string): string {
   return text
     .replace(/<!\[CDATA\[([\s\S]*?)\]\]>/g, "$1")
@@ -290,14 +350,15 @@ export function filterGames(games: FreeGame[], filter: GameFilter): FreeGame[] {
 }
 
 export function fallbackGames(games: FreeGame[], filter: GameFilter): FreeGame[] {
-  const filtered = filterGames(games, filter);
+  const filtered = filterActiveGames(filterGames(games, filter));
   if (filtered.length > 0) return filtered;
   if (filter.platform || filter.type) return filtered;
-  return EMERGENCY_GAMES;
+  return filterActiveGames(EMERGENCY_GAMES);
 }
 
 export function fallbackNews(articles: NewsArticle[]): NewsArticle[] {
-  return articles.length > 0 ? articles : EMERGENCY_NEWS;
+  const current = filterCurrentArticles(articles);
+  return current.length > 0 ? current : filterCurrentArticles(EMERGENCY_NEWS);
 }
 
 export function parseRssItems(xml: string, sourceUrl: string): NewsArticle[] {
@@ -337,18 +398,13 @@ export function mergeArticles(groups: NewsArticle[][], limit: number): NewsArtic
   const seen = new Set<string>();
   const merged: NewsArticle[] = [];
   for (const group of groups) {
-    for (const article of group) {
+    for (const article of filterCurrentArticles(group)) {
       if (seen.has(article.link)) continue;
       seen.add(article.link);
       merged.push(article);
     }
   }
-  merged.sort((a, b) => {
-    const left = a.pubDate ? new Date(a.pubDate).getTime() : 0;
-    const right = b.pubDate ? new Date(b.pubDate).getTime() : 0;
-    return (Number.isFinite(right) ? right : 0) - (Number.isFinite(left) ? left : 0);
-  });
-  return merged.slice(0, limit);
+  return filterCurrentArticles(merged).slice(0, limit);
 }
 
 export function resolveGames(input: {
@@ -357,9 +413,13 @@ export function resolveGames(input: {
   liveGames?: FreeGame[];
   snapshotGames: FreeGame[];
 }): FreeGame[] {
-  if (input.trpcReady && input.trpcGames.length > 0) return input.trpcGames;
-  if (input.liveGames && input.liveGames.length > 0) return input.liveGames;
-  return input.snapshotGames;
+  const trpcGames = input.trpcReady ? filterActiveGames(input.trpcGames) : [];
+  if (trpcGames.length > 0) return trpcGames;
+
+  const liveGames = filterActiveGames(input.liveGames ?? []);
+  if (liveGames.length > 0) return liveGames;
+
+  return filterActiveGames(input.snapshotGames);
 }
 
 export function resolveArticles(input: {
@@ -368,6 +428,7 @@ export function resolveArticles(input: {
   fallback: NewsArticle[];
   limit: number;
 }): NewsArticle[] {
-  const source = input.trpcReady && input.trpcArticles.length > 0 ? input.trpcArticles : input.fallback;
-  return source.slice(0, input.limit);
+  const live = input.trpcReady ? filterCurrentArticles(input.trpcArticles) : [];
+  const fallback = filterCurrentArticles(input.fallback);
+  return (live.length > 0 ? live : fallback).slice(0, input.limit);
 }
