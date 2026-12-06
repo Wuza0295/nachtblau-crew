@@ -174,6 +174,51 @@ function asNumber(value: unknown): number {
   return Number.isFinite(parsed) ? parsed : 0;
 }
 
+const MAX_NEWS_AGE_MS = 14 * 24 * 60 * 60 * 1000;
+const FUTURE_NEWS_TOLERANCE_MS = 60 * 60 * 1000;
+
+export function getGiveawayExpiryTime(endDate: string): number | undefined {
+  const value = endDate.trim();
+  if (!value || value.toLowerCase() === "n/a") return undefined;
+
+  let timestamp: number;
+  if (/^\\d{4}-\\d{2}-\\d{2}$/.test(value)) {
+    // A date without a time remains valid through that whole UTC calendar day.
+    timestamp = Date.parse(`${value}T23:59:59.999Z`);
+  } else if (/^\\d{4}-\\d{2}-\\d{2} \\d{2}:\\d{2}:\\d{2}$/.test(value)) {
+    timestamp = Date.parse(`${value.replace(" ", "T")}Z`);
+  } else {
+    timestamp = Date.parse(value);
+  }
+  return Number.isFinite(timestamp) ? timestamp : undefined;
+}
+
+export function filterActiveGames(games: FreeGame[], now = Date.now()): FreeGame[] {
+  return games.filter((game) => {
+    const status = game.status.trim().toLowerCase();
+    if (status && status !== "active") return false;
+    const expiry = getGiveawayExpiryTime(game.endDate);
+    return expiry === undefined || expiry > now;
+  });
+}
+
+export function filterCurrentArticles(
+  articles: NewsArticle[],
+  now = Date.now(),
+  maxAgeMs = MAX_NEWS_AGE_MS
+): NewsArticle[] {
+  return articles
+    .filter((article) => {
+      const publishedAt = Date.parse(article.pubDate);
+      return (
+        Number.isFinite(publishedAt) &&
+        publishedAt <= now + FUTURE_NEWS_TOLERANCE_MS &&
+        publishedAt >= now - maxAgeMs
+      );
+    })
+    .sort((a, b) => Date.parse(b.pubDate) - Date.parse(a.pubDate));
+}
+
 export function decodeEntities(text: string): string {
   return text
     .replace(/<!\[CDATA\[([\s\S]*?)\]\]>/g, "$1")
@@ -290,14 +335,15 @@ export function filterGames(games: FreeGame[], filter: GameFilter): FreeGame[] {
 }
 
 export function fallbackGames(games: FreeGame[], filter: GameFilter): FreeGame[] {
-  const filtered = filterGames(games, filter);
+  const filtered = filterActiveGames(filterGames(games, filter));
   if (filtered.length > 0) return filtered;
   if (filter.platform || filter.type) return filtered;
-  return EMERGENCY_GAMES;
+  return filterActiveGames(EMERGENCY_GAMES);
 }
 
 export function fallbackNews(articles: NewsArticle[]): NewsArticle[] {
-  return articles.length > 0 ? articles : EMERGENCY_NEWS;
+  const current = filterCurrentArticles(articles);
+  return current.length > 0 ? current : filterCurrentArticles(EMERGENCY_NEWS);
 }
 
 export function parseRssItems(xml: string, sourceUrl: string): NewsArticle[] {
@@ -343,12 +389,7 @@ export function mergeArticles(groups: NewsArticle[][], limit: number): NewsArtic
       merged.push(article);
     }
   }
-  merged.sort((a, b) => {
-    const left = a.pubDate ? new Date(a.pubDate).getTime() : 0;
-    const right = b.pubDate ? new Date(b.pubDate).getTime() : 0;
-    return (Number.isFinite(right) ? right : 0) - (Number.isFinite(left) ? left : 0);
-  });
-  return merged.slice(0, limit);
+  return filterCurrentArticles(merged).slice(0, limit);
 }
 
 export function resolveGames(input: {
@@ -357,9 +398,13 @@ export function resolveGames(input: {
   liveGames?: FreeGame[];
   snapshotGames: FreeGame[];
 }): FreeGame[] {
-  if (input.trpcReady && input.trpcGames.length > 0) return input.trpcGames;
-  if (input.liveGames && input.liveGames.length > 0) return input.liveGames;
-  return input.snapshotGames;
+  const trpcGames = input.trpcReady ? filterActiveGames(input.trpcGames) : [];
+  if (trpcGames.length > 0) return trpcGames;
+
+  const liveGames = filterActiveGames(input.liveGames ?? []);
+  if (liveGames.length > 0) return liveGames;
+
+  return filterActiveGames(input.snapshotGames);
 }
 
 export function resolveArticles(input: {
@@ -368,6 +413,7 @@ export function resolveArticles(input: {
   fallback: NewsArticle[];
   limit: number;
 }): NewsArticle[] {
-  const source = input.trpcReady && input.trpcArticles.length > 0 ? input.trpcArticles : input.fallback;
-  return source.slice(0, input.limit);
+  const live = input.trpcReady ? filterCurrentArticles(input.trpcArticles) : [];
+  const fallback = filterCurrentArticles(input.fallback);
+  return (live.length > 0 ? live : fallback).slice(0, input.limit);
 }
