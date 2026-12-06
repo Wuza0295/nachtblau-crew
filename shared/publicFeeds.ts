@@ -182,10 +182,10 @@ export function getGiveawayExpiryTime(endDate: string): number | undefined {
   if (!value || value.toLowerCase() === "n/a") return undefined;
 
   let timestamp: number;
-  if (/^\\d{4}-\\d{2}-\\d{2}$/.test(value)) {
+  if (/^\d{4}-\d{2}-\d{2}$/.test(value)) {
     // A date without a time remains valid through that whole UTC calendar day.
     timestamp = Date.parse(`${value}T23:59:59.999Z`);
-  } else if (/^\\d{4}-\\d{2}-\\d{2} \\d{2}:\\d{2}:\\d{2}$/.test(value)) {
+  } else if (/^\d{4}-\d{2}-\d{2} \d{2}:\d{2}:\d{2}$/.test(value)) {
     timestamp = Date.parse(`${value.replace(" ", "T")}Z`);
   } else {
     timestamp = Date.parse(value);
