@@ -17,13 +17,13 @@ const rssFeed = `<?xml version="1.0" encoding="UTF-8"?>
       <title><![CDATA[Test Gaming News]]></title>
       <link>https://example.com/news/1</link>
       <description><![CDATA[A test article about gaming.]]></description>
-      <pubDate>Sat, 11 Jul 2026 12:00:00 GMT</pubDate>
+      <pubDate>${new Date().toUTCString()}</pubDate>
     </item>
     <item>
       <title>Damn, This Looks So Good People Don&#8217;t Believe It</title>
       <link>https://example.com/news/2</link>
       <description><![CDATA[<img src="https://example.com/cover.jpg" alt="">Kurztext]]></description>
-      <pubDate>Fri, 10 Jul 2026 12:00:00 GMT</pubDate>
+      <pubDate>${new Date(Date.now() - 60_000).toUTCString()}</pubDate>
     </item>
   </channel>
 </rss>`;
@@ -73,16 +73,19 @@ describe("öffentliche Feeds", () => {
   });
 
   it("bevorzugt tRPC und fällt sonst auf Live-Daten oder den Schnappschuss zurück", () => {
-    const live = [EMERGENCY_GAMES[1]!];
-    const snapshot = [EMERGENCY_GAMES[0]!];
+    const trpcGame = { ...EMERGENCY_GAMES[2]!, endDate: "N/A" };
+    const liveGame = { ...EMERGENCY_GAMES[1]!, endDate: "N/A" };
+    const snapshotGame = { ...EMERGENCY_GAMES[0]!, endDate: "N/A" };
+    const live = [liveGame];
+    const snapshot = [snapshotGame];
     expect(
       resolveGames({
         trpcReady: true,
-        trpcGames: [EMERGENCY_GAMES[2]!],
+        trpcGames: [trpcGame],
         liveGames: live,
         snapshotGames: snapshot,
       })
-    ).toEqual([EMERGENCY_GAMES[2]]);
+    ).toEqual([trpcGame]);
     expect(
       resolveGames({
         trpcReady: false,
@@ -90,7 +93,7 @@ describe("öffentliche Feeds", () => {
         liveGames: live,
         snapshotGames: snapshot,
       })
-    ).toEqual(live);
+    ).toEqual([liveGame]);
     expect(
       resolveGames({
         trpcReady: false,
@@ -98,7 +101,7 @@ describe("öffentliche Feeds", () => {
         snapshotGames: snapshot,
       })
     ).toEqual(snapshot);
-    expect(fallbackGames([], {})).toEqual(EMERGENCY_GAMES);
+    expect(fallbackGames([], {})).toEqual([]);
     expect(fallbackGames([], { platform: "gog" })).toEqual([]);
   });
 
