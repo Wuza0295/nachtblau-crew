@@ -17,7 +17,7 @@ const rssFeed = `<?xml version="1.0" encoding="UTF-8"?>
       <title><![CDATA[Test Gaming News]]></title>
       <link>https://example.com/news/1</link>
       <description><![CDATA[A test article about gaming.]]></description>
-      <pubDate>Sat, 11 Jul 2026 12:00:00 GMT</pubDate>
+      <pubDate>${new Date().toUTCString()}</pubDate>
     </item>
   </channel>
 </rss>`;
