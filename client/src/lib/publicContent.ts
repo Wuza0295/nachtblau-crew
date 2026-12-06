@@ -9,6 +9,7 @@ import {
   fallbackNews,
   filterActiveGames,
   filterCurrentArticles,
+  filterGames,
   mapGamerPowerPayload,
 } from "@shared/publicFeeds";
 import { publicSnapshot } from "@/data/publicFeeds";
@@ -29,8 +30,10 @@ export async function loadPublicGames(filter: GameFilter): Promise<FreeGame[]> {
     if (normalized.type) url.searchParams.set("type", normalized.type);
     const response = await fetch(url, { signal: AbortSignal.timeout(8000) });
     if (!response.ok) throw new Error(String(response.status));
-    const games = filterActiveGames(mapGamerPowerPayload(await response.json())).slice(0, 20);
-    if (games.length > 0) return games;
+    if (response.status === 201) return [];
+    const payload: unknown = await response.json();
+    if (!Array.isArray(payload)) throw new Error("Invalid GamerPower response");
+    return filterActiveGames(filterGames(mapGamerPowerPayload(payload), normalized)).slice(0, 20);
   } catch {
     // Wenn GamerPower nicht erreichbar ist, bleibt nur ein aktueller Snapshot.
   }
@@ -41,11 +44,19 @@ function asString(value: unknown): string {
   return typeof value === "string" ? value : "";
 }
 
-function mapNewsPayload(payload: unknown): NewsArticle[] {
-  if (!Array.isArray(payload)) return [];
+const NEWS_API_CATEGORIES: Record<Exclude<NewsCategory, "all">, string[]> = {
+  pc: ["pc"],
+  konsolen: ["console", "konsolen"],
+  gaming: ["general", "gaming"],
+  steam: ["steam"],
+};
+
+function mapNewsPayload(payload: unknown[], category: NewsCategory): NewsArticle[] {
   return payload.flatMap((entry: unknown) => {
     if (!entry || typeof entry !== "object") return [];
     const item = entry as Record<string, unknown>;
+    const apiCategory = asString(item.category).trim().toLowerCase();
+    if (category !== "all" && !NEWS_API_CATEGORIES[category].includes(apiCategory)) return [];
     const title = asString(item.title).trim();
     const link = asString(item.link).trim();
     const pubDate = asString(item.published ?? item.pubDate).trim();
@@ -62,31 +73,8 @@ function mapNewsPayload(payload: unknown): NewsArticle[] {
   });
 }
 
-function matchesNewsCategory(article: NewsArticle, category: NewsCategory, categoryByLink: Map<string, string>): boolean {
-  if (category === "all") return true;
-  const apiCategory = (categoryByLink.get(article.link) ?? "").toLowerCase();
-  const allowed: Record<Exclude<NewsCategory, "all">, string[]> = {
-    pc: ["pc"],
-    konsolen: ["console", "konsolen"],
-    gaming: ["general", "gaming"],
-    steam: ["steam"],
-  };
-  return allowed[category].includes(apiCategory);
-}
-
-function mapNewsCategoryByLink(payload: unknown): Map<string, string> {
-  if (!Array.isArray(payload)) return new Map();
-  return new Map(payload.flatMap((entry: unknown) => {
-    if (!entry || typeof entry !== "object") return [];
-    const item = entry as Record<string, unknown>;
-    const link = asString(item.link).trim();
-    const category = asString(item.category).trim();
-    return link ? [[link, category] as [string, string]] : [];
-  }));
-}
-
 export function snapshotNews(category: NewsCategory): NewsArticle[] {
-  return filterCurrentArticles(fallbackNews(publicSnapshot.news[category] ?? []));
+  return fallbackNews(publicSnapshot.news[category] ?? []);
 }
 
 export async function loadPublicNews(category: NewsCategory, limit: number): Promise<NewsArticle[]> {
@@ -98,11 +86,13 @@ export async function loadPublicNews(category: NewsCategory, limit: number): Pro
     });
     if (!response.ok) throw new Error(String(response.status));
     const payload: unknown = await response.json();
-    const categoryByLink = mapNewsCategoryByLink(payload);
-    const articles = filterCurrentArticles(mapNewsPayload(payload))
-      .filter((article) => matchesNewsCategory(article, category, categoryByLink))
-      .slice(0, limit);
-    if (articles.length > 0) return articles;
+    if (!Array.isArray(payload)) throw new Error("Invalid news response");
+    const articles = filterCurrentArticles(mapNewsPayload(payload, category));
+    const unique = new Map<string, NewsArticle>();
+    for (const article of articles) {
+      if (!unique.has(article.link)) unique.set(article.link, article);
+    }
+    return Array.from(unique.values()).slice(0, limit);
   } catch {
     // Bei einem Ausfall wird nur ein noch frischer Build-Schnappschuss verwendet.
   }
@@ -117,7 +107,7 @@ export function useFreeGames(filter: GameFilter) {
     staleTime: 5 * 60_000,
     retry: 1,
   });
-  const games = filterActiveGames(query.data ?? fallbackGames(publicSnapshot.games, normalized));
+  const games = filterActiveGames(query.data ?? fallbackGames(publicSnapshot.games, normalized)).slice(0, 20);
   return {
     games,
     isLoading: games.length === 0 && query.isLoading,

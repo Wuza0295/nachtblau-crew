@@ -1,14 +1,21 @@
 import { readFileSync } from "node:fs";
-import { describe, expect, it } from "vitest";
+import { afterEach, describe, expect, it, vi } from "vitest";
 import {
   EMERGENCY_GAMES,
   fallbackGames,
   filterGames,
+  filterActiveGames,
+  filterCurrentArticles,
+  isGiveawayExpiringSoon,
   mapGamerPowerPayload,
   parseRssItems,
   resolveArticles,
   resolveGames,
 } from "../shared/publicFeeds";
+
+import { loadPublicGames, loadPublicNews } from "../client/src/lib/publicContent";
+
+afterEach(() => vi.unstubAllGlobals());
 
 const rssFeed = `<?xml version="1.0" encoding="UTF-8"?>
 <rss version="2.0">
@@ -123,6 +130,69 @@ describe("öffentliche Feeds", () => {
         limit: 2,
       })
     ).toHaveLength(2);
+  });
+
+  it("prüft RSS- und ISO-Datumsgrenzen inklusive ungültiger Kalendertage", () => {
+    const now = Date.parse("2026-03-01T12:00:00Z");
+    const dates = [
+      "2026-02-15 12:00:00",
+      "Sun, 01 Mar 2026 14:00:00 +0100",
+      "2026-03-01",
+      "2026-02-15T11:59:59Z",
+      "2026-03-01T13:00:01Z",
+      "2026-02-30",
+      "",
+    ];
+    const article = parseRssItems(rssFeed, "https://kotaku.com/feed")[0]!;
+    expect(filterCurrentArticles(dates.map((pubDate) => ({ ...article, title: pubDate, pubDate })), now)
+      .map(({ title }) => title)).toEqual([dates[1], dates[2], dates[0]]);
+  });
+
+  it("prüft Status, Ablauf und das Drei-Tage-Badge mit derselben Zeitbasis", () => {
+    const now = Date.parse("2026-03-01T12:00:00Z");
+    const make = (endDate: string, status = "Active") => ({ ...EMERGENCY_GAMES[0]!, endDate, status });
+    const dateOnly = make("2026-03-01");
+    const noDeadline = make("N/A");
+    expect(filterActiveGames([
+      dateOnly, noDeadline, make("2026-03-01 12:00:00"), make("2026-02-30"),
+      make("2026-03-02", "Expired"), make("2026-03-02", ""),
+    ], now)).toEqual([dateOnly, noDeadline]);
+    expect(isGiveawayExpiringSoon(dateOnly.endDate, now)).toBe(true);
+    expect(isGiveawayExpiringSoon("2026-03-04 12:00:00", now)).toBe(true);
+    for (const endDate of ["2026-03-04 12:00:01", "2026-03-01 12:00:00", "N/A", "invalid"]) {
+      expect(isGiveawayExpiringSoon(endDate, now)).toBe(false);
+    }
+  });
+
+  it("liest das PHP-Format und filtert Kategorien und veraltete Meldungen vor dem Limit", async () => {
+    const published = new Date().toUTCString();
+    const item = { title: "Konsole", link: "https://example.com/console", summary: "Kurztext", source: "Feed", category: "console", published };
+    const fetch = vi.fn().mockResolvedValue(Response.json([
+      { ...item, title: "Alt", link: "https://example.com/old", published: "2020-01-01" },
+      { ...item, title: "PC", category: "pc" },
+      item,
+    ]));
+    vi.stubGlobal("fetch", fetch);
+    expect(await loadPublicNews("konsolen", 1)).toEqual([{
+      id: item.link, title: item.title, link: item.link, description: item.summary,
+      pubDate: new Date(published).toISOString(), image: "", source: item.source,
+    }]);
+    expect(fetch).toHaveBeenCalledWith("/api/news.php", expect.objectContaining({ cache: "no-store" }));
+  });
+
+  it("zeigt bei einer erfolgreichen GamerPower-Antwort nur aktive, gültige Einträge", async () => {
+    const item = { id: 1, title: "Spiel", status: "Active", end_date: "N/A", platforms: "PC, Steam", type: "Game", open_giveaway_url: "https://www.gamerpower.com/open/test" };
+    const fetch = vi.fn()
+      .mockResolvedValueOnce(Response.json([
+        { ...item, id: 2, end_date: "2020-01-01" },
+        { ...item, id: 3, status: "Expired" },
+        { ...item, id: 4, platforms: "GOG" },
+        item,
+      ]))
+      .mockResolvedValueOnce(Response.json({ status: 201 }, { status: 201 }));
+    vi.stubGlobal("fetch", fetch);
+    expect((await loadPublicGames({ platform: "steam" })).map(({ id }) => id)).toEqual([1]);
+    expect(await loadPublicGames({})).toEqual([]);
   });
 
   it("entfernt die roten Fehlerkästen von der Startseite", () => {

@@ -45,7 +45,10 @@ async function fetchGames() {
     signal: AbortSignal.timeout(12000),
   });
   if (!response.ok) throw new Error(`GamerPower ${response.status}`);
-  return filterActiveGames(mapGamerPowerPayload(await response.json())).slice(0, 30);
+  if (response.status === 201) return [];
+  const payload: unknown = await response.json();
+  if (!Array.isArray(payload)) throw new Error("Invalid GamerPower response");
+  return filterActiveGames(mapGamerPowerPayload(payload)).slice(0, 30);
 }
 
 async function fetchCategory(category: NewsCategory): Promise<NewsArticle[]> {

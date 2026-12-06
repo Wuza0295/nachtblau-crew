@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { getGiveawayExpiryTime, type FreeGame } from "@shared/publicFeeds";
+import { getGiveawayExpiryTime, isGiveawayExpiringSoon, type FreeGame } from "@shared/publicFeeds";
 import { useFreeGames } from "@/lib/publicContent";
 import { Card, CardContent } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
@@ -24,12 +24,8 @@ const TYPES = [
 ];
 
 function GameCard({ game }: { game: FreeGame }) {
-  const now = Date.now();
   const expiry = getGiveawayExpiryTime(game.endDate);
-  const isExpiringSoon =
-    expiry !== undefined &&
-    expiry > now &&
-    expiry <= now + 3 * 24 * 60 * 60 * 1000;
+  const isExpiringSoon = isGiveawayExpiringSoon(game.endDate);
 
   return (
     <a href={game.openGiveawayUrl} target="_blank" rel="noopener noreferrer" className="group block">
@@ -82,10 +78,10 @@ function GameCard({ game }: { game: FreeGame }) {
           <div className="flex items-center justify-between pt-1">
             <div className="flex flex-col gap-0.5">
               <span className="text-xs text-muted-foreground">{game.platforms}</span>
-              {game.endDate && game.endDate !== "N/A" && (
+              {expiry !== undefined && (
                 <span className="text-xs text-muted-foreground flex items-center gap-1">
                   <Clock className="h-3 w-3" />
-                  bis {new Date(game.endDate).toLocaleDateString("de-DE")}
+                  bis {new Date(expiry).toLocaleDateString("de-DE", { timeZone: "UTC" })}
                 </span>
               )}
             </div>

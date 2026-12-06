@@ -177,28 +177,48 @@ function asNumber(value: unknown): number {
 const MAX_NEWS_AGE_MS = 14 * 24 * 60 * 60 * 1000;
 const FUTURE_NEWS_TOLERANCE_MS = 60 * 60 * 1000;
 
-export function getGiveawayExpiryTime(endDate: string): number | undefined {
-  const value = endDate.trim();
-  if (!value || value.toLowerCase() === "n/a") return undefined;
-
-  let timestamp: number;
-  if (/^\d{4}-\d{2}-\d{2}$/.test(value)) {
-    // A date without a time remains valid through that whole UTC calendar day.
-    timestamp = Date.parse(`${value}T23:59:59.999Z`);
-  } else if (/^\d{4}-\d{2}-\d{2} \d{2}:\d{2}:\d{2}$/.test(value)) {
-    timestamp = Date.parse(`${value.replace(" ", "T")}Z`);
-  } else {
-    timestamp = Date.parse(value);
+function parseFeedDate(value: string, dateOnlyTime: string): number {
+  const iso = /^(\d{4}-\d{2}-\d{2})(?:[T ](\d{2}:\d{2}(?::\d{2}(?:\.\d{1,3})?)?)(Z|[+-]\d{2}:?\d{2})?)?$/i.exec(value);
+  if (iso) {
+    const [, day, time = dateOnlyTime, zone = "Z"] = iso;
+    const midnight = new Date(`${day}T00:00:00Z`);
+    if (!Number.isFinite(midnight.getTime()) || midnight.toISOString().slice(0, 10) !== day || time.startsWith("24:")) {
+      return NaN;
+    }
+    return Date.parse(`${day}T${time}${zone}`);
   }
+
+  // RSS and the PHP endpoint also use RFC-style dates with an explicit zone.
+  const rfc = /^(?:[A-Za-z]{3},\s+)?(\d{1,2})\s+([A-Za-z]{3})\s+(\d{4})\s+\d{2}:\d{2}(?::\d{2})?\s+(?:[A-Za-z]{1,3}|[+-]\d{4})$/i.exec(value);
+  if (!rfc) return NaN;
+  const [, day, month, year] = rfc;
+  const calendarDate = new Date(`${day} ${month} ${year} 00:00:00 GMT`);
+  if (calendarDate.getUTCDate() !== Number(day)) return NaN;
+  return Date.parse(value);
+}
+
+function hasNoDeadline(endDate: string): boolean {
+  const value = endDate.trim().toLowerCase();
+  return value === "" || value === "n/a";
+}
+
+export function getGiveawayExpiryTime(endDate: string): number | undefined {
+  // Date-only giveaways remain valid throughout the UTC calendar day.
+  const timestamp = parseFeedDate(endDate.trim(), "23:59:59.999");
   return Number.isFinite(timestamp) ? timestamp : undefined;
+}
+
+export function isGiveawayExpiringSoon(endDate: string, now = Date.now()): boolean {
+  const expiry = getGiveawayExpiryTime(endDate);
+  return expiry !== undefined && expiry > now && expiry <= now + 3 * 24 * 60 * 60 * 1000;
 }
 
 export function filterActiveGames(games: FreeGame[], now = Date.now()): FreeGame[] {
   return games.filter((game) => {
-    const status = game.status.trim().toLowerCase();
-    if (status !== "active") return false;
+    if (game.status?.trim().toLowerCase() !== "active" || typeof game.endDate !== "string") return false;
+    if (hasNoDeadline(game.endDate)) return true;
     const expiry = getGiveawayExpiryTime(game.endDate);
-    return expiry === undefined || expiry > now;
+    return expiry !== undefined && expiry > now;
   });
 }
 
@@ -208,15 +228,10 @@ export function filterCurrentArticles(
   maxAgeMs = MAX_NEWS_AGE_MS
 ): NewsArticle[] {
   return articles
-    .filter((article) => {
-      const publishedAt = Date.parse(article.pubDate);
-      return (
-        Number.isFinite(publishedAt) &&
-        publishedAt <= now + FUTURE_NEWS_TOLERANCE_MS &&
-        publishedAt >= now - maxAgeMs
-      );
-    })
-    .sort((a, b) => Date.parse(b.pubDate) - Date.parse(a.pubDate));
+    .map((article) => ({ article, publishedAt: parseFeedDate(article.pubDate?.trim() ?? "", "00:00:00") }))
+    .filter(({ publishedAt }) => publishedAt >= now - maxAgeMs && publishedAt <= now + FUTURE_NEWS_TOLERANCE_MS)
+    .sort((a, b) => b.publishedAt - a.publishedAt)
+    .map(({ article, publishedAt }) => ({ ...article, pubDate: new Date(publishedAt).toISOString() }));
 }
 
 export function decodeEntities(text: string): string {
@@ -383,7 +398,7 @@ export function mergeArticles(groups: NewsArticle[][], limit: number): NewsArtic
   const seen = new Set<string>();
   const merged: NewsArticle[] = [];
   for (const group of groups) {
-    for (const article of group) {
+    for (const article of filterCurrentArticles(group)) {
       if (seen.has(article.link)) continue;
       seen.add(article.link);
       merged.push(article);
