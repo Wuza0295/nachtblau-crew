@@ -7,11 +7,10 @@ import {
   type NewsCategory,
   fallbackGames,
   fallbackNews,
+  filterActiveGames,
+  filterCurrentArticles,
   mapGamerPowerPayload,
-  resolveArticles,
-  resolveGames,
 } from "@shared/publicFeeds";
-import { trpc } from "@/lib/trpc";
 import { publicSnapshot } from "@/data/publicFeeds";
 
 function cleanFilter(filter: GameFilter): GameFilter {
@@ -30,73 +29,119 @@ export async function loadPublicGames(filter: GameFilter): Promise<FreeGame[]> {
     if (normalized.type) url.searchParams.set("type", normalized.type);
     const response = await fetch(url, { signal: AbortSignal.timeout(8000) });
     if (!response.ok) throw new Error(String(response.status));
-    const games = mapGamerPowerPayload(await response.json()).slice(0, 20);
+    const games = filterActiveGames(mapGamerPowerPayload(await response.json())).slice(0, 20);
     if (games.length > 0) return games;
   } catch {
-    // Öffentliche API gerade nicht erreichbar: Schnappschuss oder inhaltlicher Fallback.
+    // Wenn GamerPower nicht erreichbar ist, bleibt nur ein aktueller Snapshot.
   }
   return fallbackGames(publicSnapshot.games, normalized).slice(0, 20);
 }
 
+function asString(value: unknown): string {
+  return typeof value === "string" ? value : "";
+}
+
+function mapNewsPayload(payload: unknown): NewsArticle[] {
+  if (!Array.isArray(payload)) return [];
+  return payload.flatMap((entry: unknown) => {
+    if (!entry || typeof entry !== "object") return [];
+    const item = entry as Record<string, unknown>;
+    const title = asString(item.title).trim();
+    const link = asString(item.link).trim();
+    const pubDate = asString(item.published ?? item.pubDate).trim();
+    if (!title || !link.startsWith("https://") || !pubDate) return [];
+    return [{
+      id: link,
+      title,
+      link,
+      description: asString(item.summary ?? item.description).trim().slice(0, 200),
+      pubDate,
+      image: asString(item.image),
+      source: asString(item.source) || "Gaming News",
+    }];
+  });
+}
+
+function matchesNewsCategory(article: NewsArticle, category: NewsCategory, categoryByLink: Map<string, string>): boolean {
+  if (category === "all") return true;
+  const apiCategory = (categoryByLink.get(article.link) ?? "").toLowerCase();
+  const allowed: Record<Exclude<NewsCategory, "all">, string[]> = {
+    pc: ["pc"],
+    konsolen: ["console", "konsolen"],
+    gaming: ["general", "gaming"],
+    steam: ["steam"],
+  };
+  return allowed[category].includes(apiCategory);
+}
+
+function mapNewsCategoryByLink(payload: unknown): Map<string, string> {
+  if (!Array.isArray(payload)) return new Map();
+  return new Map(payload.flatMap((entry: unknown) => {
+    if (!entry || typeof entry !== "object") return [];
+    const item = entry as Record<string, unknown>;
+    const link = asString(item.link).trim();
+    const category = asString(item.category).trim();
+    return link ? [[link, category] as [string, string]] : [];
+  }));
+}
+
 export function snapshotNews(category: NewsCategory): NewsArticle[] {
-  return fallbackNews(publicSnapshot.news[category] ?? []);
+  return filterCurrentArticles(fallbackNews(publicSnapshot.news[category] ?? []));
+}
+
+export async function loadPublicNews(category: NewsCategory, limit: number): Promise<NewsArticle[]> {
+  try {
+    const response = await fetch("/api/news.php", {
+      headers: { Accept: "application/json" },
+      cache: "no-store",
+      signal: AbortSignal.timeout(8000),
+    });
+    if (!response.ok) throw new Error(String(response.status));
+    const payload: unknown = await response.json();
+    const categoryByLink = mapNewsCategoryByLink(payload);
+    const articles = filterCurrentArticles(mapNewsPayload(payload))
+      .filter((article) => matchesNewsCategory(article, category, categoryByLink))
+      .slice(0, limit);
+    if (articles.length > 0) return articles;
+  } catch {
+    // Bei einem Ausfall wird nur ein noch frischer Build-Schnappschuss verwendet.
+  }
+  return snapshotNews(category).slice(0, limit);
 }
 
 export function useFreeGames(filter: GameFilter) {
   const normalized = cleanFilter(filter);
-  const trpcQuery = trpc.games.getFreeGames.useQuery(
-    { platform: normalized.platform, type: normalized.type },
-    { retry: false, staleTime: 60_000 }
-  );
-  const liveQuery = useQuery({
+  const query = useQuery({
     queryKey: ["public-games", normalized.platform ?? "", normalized.type ?? ""],
     queryFn: () => loadPublicGames(normalized),
     staleTime: 5 * 60_000,
     retry: 1,
   });
-  const snapshot = fallbackGames(publicSnapshot.games, normalized);
-  const trpcReady =
-    !trpcQuery.isLoading &&
-    !trpcQuery.error &&
-    !!trpcQuery.data &&
-    !trpcQuery.data.error &&
-    (trpcQuery.data.games?.length ?? 0) > 0;
-  const games = resolveGames({
-    trpcReady,
-    trpcGames: trpcQuery.data?.games ?? [],
-    liveGames: liveQuery.data,
-    snapshotGames: snapshot,
-  });
+  const games = filterActiveGames(query.data ?? fallbackGames(publicSnapshot.games, normalized));
   return {
     games,
-    isLoading: games.length === 0 && (trpcQuery.isLoading || liveQuery.isLoading),
-    isFetching: trpcQuery.isFetching || liveQuery.isFetching,
+    isLoading: games.length === 0 && query.isLoading,
+    isFetching: query.isFetching,
     refetch: () => {
-      void trpcQuery.refetch();
-      void liveQuery.refetch();
+      void query.refetch();
     },
   };
 }
 
 export function useNewsFeed(category: NewsCategory, limit: number) {
-  const trpcQuery = trpc.news.getNews.useQuery(
-    { category, limit },
-    { retry: false, staleTime: 60_000 }
-  );
-  const trpcReady =
-    !trpcQuery.isLoading && !trpcQuery.error && (trpcQuery.data?.articles?.length ?? 0) > 0;
-  const articles = resolveArticles({
-    trpcReady,
-    trpcArticles: trpcQuery.data?.articles ?? [],
-    fallback: snapshotNews(category),
-    limit,
+  const query = useQuery({
+    queryKey: ["public-news", category, limit],
+    queryFn: () => loadPublicNews(category, limit),
+    staleTime: 5 * 60_000,
+    retry: 1,
   });
+  const articles = filterCurrentArticles(query.data ?? snapshotNews(category)).slice(0, limit);
   return {
     articles,
-    isLoading: articles.length === 0 && trpcQuery.isLoading,
-    isFetching: trpcQuery.isFetching,
+    isLoading: articles.length === 0 && query.isLoading,
+    isFetching: query.isFetching,
     refetch: () => {
-      void trpcQuery.refetch();
+      void query.refetch();
     },
   };
 }
