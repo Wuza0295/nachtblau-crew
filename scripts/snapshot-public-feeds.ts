@@ -8,6 +8,8 @@ import {
   type NewsArticle,
   type NewsCategory,
   type PublicSnapshot,
+  filterActiveGames,
+  filterCurrentArticles,
   mapGamerPowerPayload,
   mergeArticles,
   parseRssItems,
@@ -43,7 +45,7 @@ async function fetchGames() {
     signal: AbortSignal.timeout(12000),
   });
   if (!response.ok) throw new Error(`GamerPower ${response.status}`);
-  return mapGamerPowerPayload(await response.json()).slice(0, 30);
+  return filterActiveGames(mapGamerPowerPayload(await response.json())).slice(0, 30);
 }
 
 async function fetchCategory(category: NewsCategory): Promise<NewsArticle[]> {
@@ -64,10 +66,10 @@ async function main() {
   const previous = readPrevious();
   const news = { ...EMPTY_SNAPSHOT.news };
 
-  let games = previous.games;
+  let games = filterActiveGames(previous.games);
   try {
     const fresh = await fetchGames();
-    if (fresh.length > 0) games = fresh;
+    games = fresh;
     console.log(`Spiele: ${fresh.length}`);
   } catch (error) {
     console.warn(`Spiele behalten den letzten Schnappschuss (${error instanceof Error ? error.message : error})`);
@@ -75,7 +77,9 @@ async function main() {
 
   for (const category of CATEGORIES) {
     const fresh = await fetchCategory(category);
-    news[category] = fresh.length > 0 ? fresh : (previous.news[category] ?? []);
+    news[category] = filterCurrentArticles(
+      fresh.length > 0 ? fresh : (previous.news[category] ?? [])
+    );
     console.log(`News ${category}: ${news[category].length}`);
   }
 
