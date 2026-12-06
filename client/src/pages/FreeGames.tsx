@@ -1,5 +1,5 @@
 import { useState } from "react";
-import type { FreeGame } from "@shared/publicFeeds";
+import { getGiveawayExpiryTime, type FreeGame } from "@shared/publicFeeds";
 import { useFreeGames } from "@/lib/publicContent";
 import { Card, CardContent } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
@@ -24,10 +24,12 @@ const TYPES = [
 ];
 
 function GameCard({ game }: { game: FreeGame }) {
+  const now = Date.now();
+  const expiry = getGiveawayExpiryTime(game.endDate);
   const isExpiringSoon =
-    game.endDate &&
-    game.endDate !== "N/A" &&
-    new Date(game.endDate).getTime() - Date.now() < 3 * 24 * 60 * 60 * 1000;
+    expiry !== undefined &&
+    expiry > now &&
+    expiry <= now + 3 * 24 * 60 * 60 * 1000;
 
   return (
     <a href={game.openGiveawayUrl} target="_blank" rel="noopener noreferrer" className="group block">
