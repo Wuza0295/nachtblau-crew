@@ -196,7 +196,7 @@ export function getGiveawayExpiryTime(endDate: string): number | undefined {
 export function filterActiveGames(games: FreeGame[], now = Date.now()): FreeGame[] {
   return games.filter((game) => {
     const status = game.status.trim().toLowerCase();
-    if (status && status !== "active") return false;
+    if (status !== "active") return false;
     const expiry = getGiveawayExpiryTime(game.endDate);
     return expiry === undefined || expiry > now;
   });
