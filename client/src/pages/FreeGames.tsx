@@ -23,10 +23,14 @@ const TYPES = [
 ];
 
 function GameCard({ game }: { game: ReturnType<typeof useGames>[0] }) {
+  const msUntilExpiry =
+    game.endDate && game.endDate !== "N/A"
+      ? new Date(game.endDate).getTime() - Date.now()
+      : Number.NaN;
   const isExpiringSoon =
-    game.endDate &&
-    game.endDate !== "N/A" &&
-    new Date(game.endDate).getTime() - Date.now() < 3 * 24 * 60 * 60 * 1000;
+    Number.isFinite(msUntilExpiry) &&
+    msUntilExpiry > 0 &&
+    msUntilExpiry <= 3 * 24 * 60 * 60 * 1000;
 
   return (
     <a href={game.openGiveawayUrl} target="_blank" rel="noopener noreferrer" className="group block">
