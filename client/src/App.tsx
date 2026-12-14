@@ -1,25 +1,55 @@
+import { lazy, Suspense, useEffect } from "react";
 import { Toaster } from "@/components/ui/sonner";
 import { TooltipProvider } from "@/components/ui/tooltip";
-import NotFound from "@/pages/NotFound";
-import { Route, Switch } from "wouter";
+import { Route, Switch, useLocation } from "wouter";
 import ErrorBoundary from "./components/ErrorBoundary";
 import { ThemeProvider } from "./contexts/ThemeContext";
-import Home from "./pages/Home";
-import FreeGames from "./pages/FreeGames";
-import News from "./pages/News";
-import Forum from "./pages/Forum";
-import ForumCategory from "./pages/ForumCategory";
-import ForumThread from "./pages/ForumThread";
-import NewThread from "./pages/NewThread";
-import Profile from "./pages/Profile";
-import ProfileRedirect from "./pages/ProfileRedirect";
-import About from "./pages/About";
-import SocialHub from "./pages/social/SocialHub";
-import SocialFluss from "./pages/social/SocialFluss";
-import SocialKreise from "./pages/social/SocialKreise";
-import SocialMomente from "./pages/social/SocialMomente";
 import Navbar from "./components/Navbar";
 import Footer from "./components/Footer";
+import { SITE } from "@/lib/site";
+
+const Home = lazy(() => import("./pages/Home"));
+const FreeGames = lazy(() => import("./pages/FreeGames"));
+const News = lazy(() => import("./pages/News"));
+const Forum = lazy(() => import("./pages/Forum"));
+const ForumCategory = lazy(() => import("./pages/ForumCategory"));
+const ForumThread = lazy(() => import("./pages/ForumThread"));
+const NewThread = lazy(() => import("./pages/NewThread"));
+const Profile = lazy(() => import("./pages/Profile"));
+const ProfileRedirect = lazy(() => import("./pages/ProfileRedirect"));
+const About = lazy(() => import("./pages/About"));
+const NotFound = lazy(() => import("@/pages/NotFound"));
+const SocialHub = lazy(() => import("./pages/social/SocialHub"));
+const SocialFluss = lazy(() => import("./pages/social/SocialFluss"));
+const SocialKreise = lazy(() => import("./pages/social/SocialKreise"));
+const SocialMomente = lazy(() => import("./pages/social/SocialMomente"));
+
+function PageLoadingFallback() {
+  return (
+    <div
+      className="flex min-h-[50vh] items-center justify-center text-sm text-muted-foreground"
+      role="status"
+      aria-live="polite"
+    >
+      Seite wird geladen …
+    </div>
+  );
+}
+
+function CanonicalMetadata() {
+  const [location] = useLocation();
+
+  useEffect(() => {
+    const canonicalUrl = new URL(location, `${SITE.url}/`).href;
+    const canonicalLink = document.querySelector<HTMLLinkElement>('link[rel="canonical"]');
+    if (canonicalLink) canonicalLink.href = canonicalUrl;
+
+    const openGraphUrl = document.querySelector<HTMLMetaElement>('meta[property="og:url"]');
+    if (openGraphUrl) openGraphUrl.content = canonicalUrl;
+  }, [location]);
+
+  return null;
+}
 
 function Router() {
   return (
@@ -69,7 +99,10 @@ function App() {
               },
             }}
           />
-          <Router />
+          <Suspense fallback={<PageLoadingFallback />}>
+            <CanonicalMetadata />
+            <Router />
+          </Suspense>
         </TooltipProvider>
       </ThemeProvider>
     </ErrorBoundary>
