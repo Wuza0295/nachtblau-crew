@@ -1,11 +1,12 @@
-import { lazy, Suspense } from "react";
+import { lazy, Suspense, useEffect } from "react";
 import { Toaster } from "@/components/ui/sonner";
 import { TooltipProvider } from "@/components/ui/tooltip";
-import { Route, Switch } from "wouter";
+import { Route, Switch, useLocation } from "wouter";
 import ErrorBoundary from "./components/ErrorBoundary";
 import { ThemeProvider } from "./contexts/ThemeContext";
 import Navbar from "./components/Navbar";
 import Footer from "./components/Footer";
+import { SITE } from "@/lib/site";
 
 const Home = lazy(() => import("./pages/Home"));
 const FreeGames = lazy(() => import("./pages/FreeGames"));
@@ -33,6 +34,21 @@ function PageLoadingFallback() {
       Seite wird geladen …
     </div>
   );
+}
+
+function CanonicalMetadata() {
+  const [location] = useLocation();
+
+  useEffect(() => {
+    const canonicalUrl = new URL(location, `${SITE.url}/`).href;
+    const canonicalLink = document.querySelector<HTMLLinkElement>('link[rel="canonical"]');
+    if (canonicalLink) canonicalLink.href = canonicalUrl;
+
+    const openGraphUrl = document.querySelector<HTMLMetaElement>('meta[property="og:url"]');
+    if (openGraphUrl) openGraphUrl.content = canonicalUrl;
+  }, [location]);
+
+  return null;
 }
 
 function Router() {
@@ -84,6 +100,7 @@ function App() {
             }}
           />
           <Suspense fallback={<PageLoadingFallback />}>
+            <CanonicalMetadata />
             <Router />
           </Suspense>
         </TooltipProvider>
