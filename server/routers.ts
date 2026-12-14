@@ -61,8 +61,22 @@ const gamesRouter = router({
             return { games: [], error: "Keine Daten" };
           }
 
+          const activeData = data.filter((g: Record<string, unknown>) => {
+            const status = String(g.status ?? "").trim().toLowerCase();
+            if (status && status !== "active") return false;
+
+            const endDate = String(g.end_date ?? "").trim();
+            if (!endDate || endDate.toLowerCase() === "n/a") return true;
+
+            // Date-only values mean the offer remains active through that calendar day.
+            const expiry = /^\d{4}-\d{2}-\d{2}$/.test(endDate)
+              ? Date.parse(`${endDate}T23:59:59.999Z`)
+              : Date.parse(endDate);
+            return !Number.isFinite(expiry) || expiry > Date.now();
+          });
+
           return {
-            games: data.slice(0, 20).map((g: Record<string, unknown>) => ({
+            games: activeData.slice(0, 20).map((g: Record<string, unknown>) => ({
               id: g.id as number,
               title: g.title as string,
               worth: g.worth as string,
@@ -204,17 +218,22 @@ const newsRouter = router({
       };
 
       const results = await Promise.all(selectedFeeds.map(parseRSSFeed));
-      const allItems = results.flat();
-
-      // Sort by date
-      allItems.sort((a, b) => {
-        const da = a.pubDate ? new Date(a.pubDate).getTime() : 0;
-        const db = b.pubDate ? new Date(b.pubDate).getTime() : 0;
-        return db - da;
+      const now = Date.now();
+      const maxAgeMs = 14 * 24 * 60 * 60 * 1000;
+      const freshItems = results.flat().filter((item) => {
+        const publishedAt = Date.parse(item.pubDate);
+        return (
+          Number.isFinite(publishedAt) &&
+          publishedAt <= now + 60 * 60 * 1000 &&
+          publishedAt >= now - maxAgeMs
+        );
       });
 
+      // Sort only current, valid articles; stale or undated feed entries are omitted.
+      freshItems.sort((a, b) => Date.parse(b.pubDate) - Date.parse(a.pubDate));
+
       return {
-        articles: allItems.slice(0, input.limit).map((item, idx) => ({
+        articles: freshItems.slice(0, input.limit).map((item, idx) => ({
           id: `${idx}-${Date.now()}`,
           ...item,
         })),
