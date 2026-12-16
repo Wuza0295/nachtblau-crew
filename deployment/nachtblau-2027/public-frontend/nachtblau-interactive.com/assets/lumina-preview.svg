@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" fill="none">
+  <rect width="1280" height="720" fill="#050818"/>
+  <rect x="0" y="480" width="1280" height="240" fill="#0a1428"/>
+  <g fill="#1a2840">
+    <rect x="220" y="360" width="80" height="120"/><rect x="420" y="320" width="96" height="160"/>
+    <rect x="640" y="300" width="112" height="180"/><rect x="880" y="340" width="88" height="140"/>
+  </g>
+  <rect x="628" y="268" width="48" height="48" fill="#5eeaff" opacity="0.75"/>
+  <circle cx="1020" cy="140" r="48" fill="#1a3050" stroke="#2a4060" stroke-width="2"/>
+  <text x="640" y="220" text-anchor="middle" font-family="system-ui,sans-serif" font-size="13" font-weight="500" fill="#64748b" letter-spacing="0.35em">LUMINA · INFINITE FRONTIER</text>
+</svg>

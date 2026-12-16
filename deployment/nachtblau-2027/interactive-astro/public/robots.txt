@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://nachtblau-interactive.com/sitemap-index.xml

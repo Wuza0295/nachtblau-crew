@@ -1,0 +1,8 @@
+/* Presentation refinements for the existing Interactive site. */
+:focus-visible{outline:3px solid #8eb8ff;outline-offset:3px}
+.title-card,.studio-card{border-color:#8eb8ff30}
+.title-card:hover,.studio-card-projects:focus-within{border-color:#8eb8ff80}
+.section-kicker{letter-spacing:.16em}
+.studio-card-projects .btn{margin-top:1rem}
+@media(min-width:900px){.studio-card{border-radius:20px}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}

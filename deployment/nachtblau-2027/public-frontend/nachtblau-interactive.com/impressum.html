@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Impressum — NachtBlau Interactive</title>
+  <meta name="robots" content="noindex">
+  <meta name="theme-color" content="#050818">
+  <meta name="color-scheme" content="dark light">
+  <script>
+    (function () {
+      var m = localStorage.getItem('nb-theme');
+      if (!m && window.matchMedia('(prefers-color-scheme: light)').matches) m = 'light';
+      if (m === 'light') document.documentElement.setAttribute('data-theme', 'light');
+    })();
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Plus+Jakarta+Sans:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css?v=10">
+  <link rel="icon" href="favicon.ico" sizes="32x32">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="favicon-32.png" type="image/png" sizes="32x32">
+  <link rel="apple-touch-icon" href="apple-touch-icon.png">
+</head>
+<body class="legal-page">
+  <div class="bg-grid" aria-hidden="true"></div>
+  <div class="site-top" id="site-top">
+    <aside class="release-bar" id="release-bar" aria-label="Lumina Release Countdown">
+      <div class="container release-bar-inner">
+        <div class="release-bar-start">
+          <div class="countdown" id="countdown" role="timer" aria-live="polite">
+            <div class="countdown-seg"><span class="countdown-val" data-unit="days">000</span><span class="countdown-lbl">Tage</span></div>
+            <div class="countdown-seg"><span class="countdown-val" data-unit="hours">00</span><span class="countdown-lbl">Std</span></div>
+            <div class="countdown-seg"><span class="countdown-val" data-unit="minutes">00</span><span class="countdown-lbl">Min</span></div>
+            <div class="countdown-seg"><span class="countdown-val" data-unit="seconds">00</span><span class="countdown-lbl">Sek</span></div>
+          </div>
+          <div class="release-bar-meta">
+            <span class="release-bar-kicker">Early Access</span>
+            <span class="release-bar-title">Lumina: Infinite Frontier</span>
+            <span class="release-bar-date">01. Januar 2027</span>
+          </div>
+        </div>
+        <p class="release-bar-released hidden">Release ist live</p>
+        <a href="index.html#lumina" class="release-bar-link">Zum Spiel</a>
+      </div>
+    </aside>
+
+    <header class="header">
+    <nav class="nav container">
+      <a href="index.html" class="logo" aria-label="Zur Startseite">
+        <img src="assets/logo-mark.svg" alt="" class="logo-mark" width="38" height="38">
+        <span class="logo-lockup">
+          <span class="logo-brand"><span class="logo-nacht">Nacht</span><span class="logo-blau">Blau</span></span>
+          <span class="logo-role">Interactive <span class="logo-publisher">Studio &amp; Publisher</span></span>
+        </span>
+      </a>
+      <div class="nav-end">
+        <a href="index.html" class="btn btn-ghost btn-sm legal-back">← Startseite</a>
+        <button type="button" class="theme-toggle" id="theme-toggle" aria-label="Hellmodus aktivieren" aria-pressed="false" title="Darstellung wechseln">
+          <span class="theme-toggle-track">
+            <span class="theme-toggle-thumb" aria-hidden="true"></span>
+            <svg class="theme-icon theme-icon-sun" viewBox="0 0 24 24" width="16" height="16" aria-hidden="true">
+              <circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="1.75"/>
+              <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round"/>
+            </svg>
+            <svg class="theme-icon theme-icon-moon" viewBox="0 0 24 24" width="16" height="16" aria-hidden="true">
+              <path d="M20 14.5A8.5 8.5 0 0 1 9.5 4 7 7 0 1 0 20 14.5z" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linejoin="round"/>
+            </svg>
+          </span>
+        </button>
+      </div>
+    </nav>
+    </header>
+  </div>
+
+  <main class="legal-main container">
+    <article class="legal-doc">
+      <header class="legal-doc-header">
+        <p class="section-eyebrow">Rechtliches</p>
+        <h1>Impressum</h1>
+        <p class="legal-lead">Angaben gemäß § 5 Digitale-Dienste-Gesetz (DDG)</p>
+      </header>
+
+      <section class="legal-block">
+        <h2>Diensteanbieter</h2>
+        <p><strong>NachtBlau GbR (Hobby)</strong><br>
+        Spieleentwicklung im Hobby — ohne gewerbliche Einnahmen</p>
+        <p><strong>Gesellschafter:</strong><br>
+        Sascha Tolksdorf<br>
+        Sven Kutschan</p>
+        <p><strong>Vertretungsberechtigt:</strong> Sascha Tolksdorf und Sven Kutschan (gemeinschaftlich)</p>
+      </section>
+
+      <section class="legal-block">
+        <h2>Kontakt</h2>
+        <p>Es besteht kein festster Geschäftssitz. Kontakt erfolgt ausschließlich per E-Mail:</p>
+        <p><a href="mailto:hello@nachtblau-interactive.de">hello@nachtblau-interactive.de</a></p>
+      </section>
+
+      <section class="legal-block">
+        <h2>Steuerliche Angaben</h2>
+        <p>Die NachtBlau GbR wird als Hobby-Gesellschaft ohne Einnahmen geführt. Es werden derzeit keine Umsätze erzielt.</p>
+        <ul class="legal-list">
+          <li>Umsatzsteuer-Identifikationsnummer: nicht vorhanden / nicht erforderlich</li>
+          <li>Steuernummer: wird nicht ausgewiesen (keine gewerblichen Einnahmen)</li>
+        </ul>
+      </section>
+
+      <section class="legal-block">
+        <h2>Projekt &amp; Marke</h2>
+        <p>Die Website <strong>NachtBlau Interactive</strong> präsentiert das Spielestudio-Projekt und das Spiel <em>Lumina: Infinite Frontier</em> der NachtBlau GbR.</p>
+      </section>
+
+      <section class="legal-block">
+        <h2>Verantwortlich für den Inhalt</h2>
+        <p>Verantwortlich nach § 18 Abs. 2 MStV:<br>
+        Sascha Tolksdorf und Sven Kutschan<br>
+        Kontakt: <a href="mailto:hello@nachtblau-interactive.de">hello@nachtblau-interactive.de</a></p>
+      </section>
+
+      <section class="legal-block">
+        <h2>Streitbeilegung</h2>
+        <p>Wir sind nicht verpflichtet und nicht bereit, an Streitbeilegungsverfahren vor einer Verbraucherschlichtungsstelle teilzunehmen.</p>
+      </section>
+
+      <section class="legal-block">
+        <h2>Haftung für Inhalte</h2>
+        <p>Als Diensteanbieter sind wir für eigene Inhalte auf diesen Seiten nach den allgemeinen Gesetzen verantwortlich. Eine Gewähr für die Aktualität, Richtigkeit und Vollständigkeit der bereitgestellten Informationen kann nicht übernommen werden.</p>
+      </section>
+
+      <section class="legal-block">
+        <h2>Haftung für Links</h2>
+        <p>Unser Angebot enthält Links zu externen Websites Dritter (z.&nbsp;B. itch.io). Auf deren Inhalte haben wir keinen Einfluss. Für die Inhalte der verlinkten Seiten ist stets der jeweilige Anbieter verantwortlich.</p>
+      </section>
+
+      <p class="legal-updated">Stand: Juni 2026</p>
+    </article>
+  </main>
+
+  <footer class="footer footer-legal">
+    <div class="container footer-bar footer-bar-split">
+      <span>NachtBlau GbR · NachtBlau Interactive</span>
+      <nav class="footer-legal-nav">
+        <a href="index.html">Startseite</a>
+        <a href="impressum.html" aria-current="page">Impressum</a>
+        <a href="datenschutz.html">Datenschutz</a>
+      </nav>
+    </div>
+  </footer>
+
+  <script src="js/theme.js" type="module"></script>
+  <script src="js/countdown.js" type="module"></script>
+</body>
+</html>

@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Mitmachen — NachtBlau Interactive</title>
+  <meta name="description" content="Bewirb dich bei NachtBlau Interactive — Hobby-Basis, verschiedene Rollen im Spielestudio.">
+  <meta name="theme-color" content="#050818">
+  <meta name="color-scheme" content="dark light">
+  <script>
+    (function () {
+      var m = localStorage.getItem('nb-theme');
+      if (!m && window.matchMedia('(prefers-color-scheme: light)').matches) m = 'light';
+      if (m === 'light') document.documentElement.setAttribute('data-theme', 'light');
+    })();
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Plus+Jakarta+Sans:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css?v=10">
+  <link rel="icon" href="favicon.ico" sizes="32x32">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="favicon-32.png" type="image/png" sizes="32x32">
+  <link rel="apple-touch-icon" href="apple-touch-icon.png">
+</head>
+<body>
+  <div class="bg-atmosphere" aria-hidden="true"></div>
+  <div class="bg-stars" aria-hidden="true"></div>
+
+  <div class="site-top" id="site-top">
+    <aside class="release-bar" id="release-bar" aria-label="Lumina Release Countdown">
+      <div class="container release-bar-inner">
+        <div class="release-bar-start">
+          <div class="countdown" id="countdown" role="timer" aria-live="polite">
+            <div class="countdown-seg"><span class="countdown-val" data-unit="days">000</span><span class="countdown-lbl">Tage</span></div>
+            <div class="countdown-seg"><span class="countdown-val" data-unit="hours">00</span><span class="countdown-lbl">Std</span></div>
+            <div class="countdown-seg"><span class="countdown-val" data-unit="minutes">00</span><span class="countdown-lbl">Min</span></div>
+            <div class="countdown-seg"><span class="countdown-val" data-unit="seconds">00</span><span class="countdown-lbl">Sek</span></div>
+          </div>
+          <div class="release-bar-meta">
+            <span class="release-bar-kicker">Early Access</span>
+            <span class="release-bar-title">Lumina: Infinite Frontier</span>
+            <span class="release-bar-date">01. Januar 2027</span>
+          </div>
+        </div>
+        <p class="release-bar-released hidden">Release ist live</p>
+        <a href="index.html#lumina" class="release-bar-link">Zum Spiel</a>
+      </div>
+    </aside>
+
+    <header class="header">
+    <nav class="nav container">
+      <a href="index.html" class="logo" aria-label="NachtBlau Interactive">
+        <img src="assets/logo-mark.svg" alt="" class="logo-mark" width="38" height="38">
+        <span class="logo-lockup">
+          <span class="logo-brand"><span class="logo-nacht">Nacht</span><span class="logo-blau">Blau</span></span>
+          <span class="logo-role">Interactive <span class="logo-publisher">Studio &amp; Publisher</span></span>
+        </span>
+      </a>
+      <div class="nav-end">
+        <ul class="nav-links" id="nav-links"></ul>
+        <button type="button" class="theme-toggle" id="theme-toggle" aria-label="Hellmodus aktivieren" aria-pressed="false" title="Darstellung wechseln">
+          <span class="theme-toggle-track">
+            <span class="theme-toggle-thumb" aria-hidden="true"></span>
+            <svg class="theme-icon theme-icon-sun" viewBox="0 0 24 24" width="14" height="14" aria-hidden="true">
+              <circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="1.75"/>
+              <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round"/>
+            </svg>
+            <svg class="theme-icon theme-icon-moon" viewBox="0 0 24 24" width="14" height="14" aria-hidden="true">
+              <path d="M20 14.5A8.5 8.5 0 0 1 9.5 4 7 7 0 1 0 20 14.5z" fill="none" stroke="currentColor" stroke-width="1.75"/>
+            </svg>
+          </span>
+        </button>
+        <button class="nav-toggle" aria-label="Menü öffnen" aria-expanded="false">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+    </nav>
+    </header>
+  </div>
+
+  <main class="page">
+    <div class="container">
+      <header class="page-intro reveal">
+        <p class="section-kicker">NachtBlau Interactive</p>
+        <h1 class="page-h1" data-cfg="careers.title">Mitmachen</h1>
+        <p class="page-sub" data-cfg="careers.subtitle"></p>
+        <p class="notice-box" data-cfg="careers.notice"></p>
+      </header>
+
+      <ol class="process-steps reveal">
+        <li><span>1</span><div><strong>Bewerbung senden</strong><p>Formular ausfüllen — dauert ca. 5 Minuten.</p></div></li>
+        <li><span>2</span><div><strong>Kennenlernen</strong><p>Kurzer Austausch per E-Mail oder Call.</p></div></li>
+        <li><span>3</span><div><strong>Loslegen</strong><p>Gemeinsam am Studio-Projekt arbeiten — in deinem Tempo.</p></div></li>
+      </ol>
+
+      <div class="careers-page reveal">
+        <section class="roles-panel">
+          <h2 class="panel-h2">Offene Bereiche</h2>
+          <p class="panel-lead">Klicke eine Rolle an — sie wird im Formular vorausgewählt.</p>
+          <div class="roles-grid" id="positions-list"></div>
+        </section>
+
+        <section class="form-panel" id="bewerbung">
+          <h2 class="panel-h2">Bewerbungsformular</h2>
+          <p class="panel-lead">Pflichtfelder sind mit * markiert.</p>
+
+          <form id="apply-form" class="apply-form" novalidate>
+            <div class="form-row-2">
+              <label class="field">
+                <span class="field-label">Name *</span>
+                <input type="text" name="name" required maxlength="120" autocomplete="name">
+              </label>
+              <label class="field">
+                <span class="field-label">E-Mail *</span>
+                <input type="email" name="email" required maxlength="160" autocomplete="email">
+              </label>
+            </div>
+            <label class="field">
+              <span class="field-label">Position *</span>
+              <select name="position" id="position-select" required>
+                <option value="">Bitte wählen …</option>
+              </select>
+            </label>
+            <label class="field">
+              <span class="field-label">Portfolio / Link</span>
+              <input type="url" name="portfolio" maxlength="300" placeholder="https://">
+            </label>
+            <label class="field">
+              <span class="field-label">Verfügbarkeit</span>
+              <input type="text" name="availability" maxlength="120" placeholder="z. B. 5 Std./Woche, abends">
+            </label>
+            <label class="field">
+              <span class="field-label">Motivation &amp; Erfahrung *</span>
+              <textarea name="message" required rows="7" maxlength="4000" placeholder="Was bringst du mit? Warum möchtest du beim Studio mitmachen?"></textarea>
+            </label>
+            <label class="field-check">
+              <input type="checkbox" name="privacy" required value="1">
+              <span>Ich habe die <a href="datenschutz.html" target="_blank" rel="noopener">Datenschutzhinweise</a> gelesen und stimme der Verarbeitung meiner Daten zur Bewerbung zu. *</span>
+            </label>
+            <input type="text" name="website" class="hp-field" tabindex="-1" autocomplete="off" aria-hidden="true">
+            <button type="submit" class="btn btn-primary btn-lg" id="apply-submit">Bewerbung absenden</button>
+            <p class="form-feedback" id="form-status" role="status" aria-live="polite"></p>
+          </form>
+        </section>
+      </div>
+    </div>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer-row">
+      <a href="index.html" class="footer-brand footer-brand-lockup">
+        <img src="assets/logo-mark.svg" alt="" width="32" height="32" class="logo-mark">
+        <span class="logo-lockup logo-lockup-footer">
+          <span class="logo-brand"><span class="logo-nacht">Nacht</span><span class="logo-blau">Blau</span></span>
+          <span class="logo-role">Interactive <span class="logo-publisher">Studio &amp; Publisher</span></span>
+        </span>
+      </a>
+      <nav class="footer-nav" id="footer-links"></nav>
+    </div>
+    <div class="container footer-meta">
+      <p>© 2026 NachtBlau GbR — Hobby-Spielestudio</p>
+      <span><a href="impressum.html">Impressum</a> · <a href="datenschutz.html">Datenschutz</a></span>
+    </div>
+  </footer>
+
+  <script src="js/theme.js" type="module"></script>
+  <script src="js/careers.js?v=20261216r5" type="module"></script>
+  <script src="js/main.js" type="module"></script>
+</body>
+</html>

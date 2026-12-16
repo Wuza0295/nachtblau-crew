@@ -1,0 +1,23 @@
+{
+  "name": "NachtBlau Crew",
+  "short_name": "NachtBlau",
+  "description": "Gaming Community für PC, Konsolen, Steam und mehr.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#0a0e1a",
+  "theme_color": "#0a0e1a",
+  "lang": "de",
+  "icons": [
+    {
+      "src": "/assets/favicon-7e76c5b7.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    },
+    {
+      "src": "/favicon-7e76c5b7.ico",
+      "sizes": "16x16 32x32",
+      "type": "image/x-icon"
+    }
+  ]
+}

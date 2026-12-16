@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Datenschutz — NachtBlau Interactive</title>
+  <meta name="robots" content="noindex">
+  <meta name="theme-color" content="#050818">
+  <meta name="color-scheme" content="dark light">
+  <script>
+    (function () {
+      var m = localStorage.getItem('nb-theme');
+      if (!m && window.matchMedia('(prefers-color-scheme: light)').matches) m = 'light';
+      if (m === 'light') document.documentElement.setAttribute('data-theme', 'light');
+    })();
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Plus+Jakarta+Sans:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css?v=10">
+  <link rel="icon" href="favicon.ico" sizes="32x32">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="favicon-32.png" type="image/png" sizes="32x32">
+  <link rel="apple-touch-icon" href="apple-touch-icon.png">
+</head>
+<body class="legal-page">
+  <div class="bg-grid" aria-hidden="true"></div>
+  <div class="site-top" id="site-top">
+    <aside class="release-bar" id="release-bar" aria-label="Lumina Release Countdown">
+      <div class="container release-bar-inner">
+        <div class="release-bar-start">
+          <div class="countdown" id="countdown" role="timer" aria-live="polite">
+            <div class="countdown-seg"><span class="countdown-val" data-unit="days">000</span><span class="countdown-lbl">Tage</span></div>
+            <div class="countdown-seg"><span class="countdown-val" data-unit="hours">00</span><span class="countdown-lbl">Std</span></div>
+            <div class="countdown-seg"><span class="countdown-val" data-unit="minutes">00</span><span class="countdown-lbl">Min</span></div>
+            <div class="countdown-seg"><span class="countdown-val" data-unit="seconds">00</span><span class="countdown-lbl">Sek</span></div>
+          </div>
+          <div class="release-bar-meta">
+            <span class="release-bar-kicker">Early Access</span>
+            <span class="release-bar-title">Lumina: Infinite Frontier</span>
+            <span class="release-bar-date">01. Januar 2027</span>
+          </div>
+        </div>
+        <p class="release-bar-released hidden">Release ist live</p>
+        <a href="index.html#lumina" class="release-bar-link">Zum Spiel</a>
+      </div>
+    </aside>
+
+    <header class="header">
+    <nav class="nav container">
+      <a href="index.html" class="logo" aria-label="Zur Startseite">
+        <img src="assets/logo-mark.svg" alt="" class="logo-mark" width="38" height="38">
+        <span class="logo-lockup">
+          <span class="logo-brand"><span class="logo-nacht">Nacht</span><span class="logo-blau">Blau</span></span>
+          <span class="logo-role">Interactive <span class="logo-publisher">Studio &amp; Publisher</span></span>
+        </span>
+      </a>
+      <div class="nav-end">
+        <a href="index.html" class="btn btn-ghost btn-sm legal-back">← Startseite</a>
+        <button type="button" class="theme-toggle" id="theme-toggle" aria-label="Hellmodus aktivieren" aria-pressed="false" title="Darstellung wechseln">
+          <span class="theme-toggle-track">
+            <span class="theme-toggle-thumb" aria-hidden="true"></span>
+            <svg class="theme-icon theme-icon-sun" viewBox="0 0 24 24" width="16" height="16" aria-hidden="true">
+              <circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="1.75"/>
+              <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round"/>
+            </svg>
+            <svg class="theme-icon theme-icon-moon" viewBox="0 0 24 24" width="16" height="16" aria-hidden="true">
+              <path d="M20 14.5A8.5 8.5 0 0 1 9.5 4 7 7 0 1 0 20 14.5z" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linejoin="round"/>
+            </svg>
+          </span>
+        </button>
+      </div>
+    </nav>
+    </header>
+  </div>
+
+  <main class="legal-main container">
+    <article class="legal-doc">
+      <header class="legal-doc-header">
+        <p class="section-eyebrow">Rechtliches</p>
+        <h1>Datenschutzerklärung</h1>
+        <p class="legal-lead">Informationen zur Verarbeitung personenbezogener Daten gemäß Art. 13 DSGVO</p>
+      </header>
+
+      <section class="legal-block">
+        <h2>1. Verantwortlicher</h2>
+        <p>Verantwortlich für die Datenverarbeitung auf dieser Website:</p>
+        <p><strong>NachtBlau GbR (Hobby)</strong><br>
+        Gesellschafter: Sascha Tolksdorf, Sven Kutschan<br>
+        E-Mail: <a href="mailto:hello@nachtblau-interactive.de">hello@nachtblau-interactive.de</a></p>
+        <p>Es besteht kein festster Geschäftssitz. Kontakt erfolgt ausschließlich per E-Mail.</p>
+      </section>
+
+      <section class="legal-block">
+        <h2>2. Allgemeine Hinweise</h2>
+        <p>Der Schutz Ihrer personenbezogenen Daten ist uns wichtig. Wir verarbeiten Daten nur, soweit dies für den Betrieb dieser Website, die Bereitstellung unseres Spiels oder die Kommunikation mit Ihnen erforderlich ist.</p>
+        <p>Diese Website verwendet keine Tracking- oder Marketing-Cookies und kein externes Webanalyse-Tool (z.&nbsp;B. Google Analytics).</p>
+      </section>
+
+      <section class="legal-block">
+        <h2>3. Hosting und Server-Logfiles</h2>
+        <p>Beim Aufruf dieser Website werden durch den Hosting-Anbieter automatisch technische Informationen in Server-Logfiles gespeichert. Dazu können gehören:</p>
+        <ul class="legal-list">
+          <li>IP-Adresse (gekürzt oder vollständig, je nach Hosting-Konfiguration)</li>
+          <li>Datum und Uhrzeit des Zugriffs</li>
+          <li>aufgerufene Seite / Datei</li>
+          <li>übertragene Datenmenge</li>
+          <li>Browsertyp und -version</li>
+          <li>Betriebssystem</li>
+          <li>Referrer-URL</li>
+        </ul>
+        <p><strong>Rechtsgrundlage:</strong> Art. 6 Abs. 1 lit. f DSGVO (berechtigtes Interesse an der sicheren Bereitstellung und Stabilität der Website).</p>
+        <p>Die Logdaten werden vom Hoster zur Fehleranalyse und Abwehr von Angriffen genutzt und nach Ablauf der beim Hoster üblichen Fristen gelöscht.</p>
+      </section>
+
+      <section class="legal-block">
+        <h2>4. Lokale Speicherung (Theme-Einstellung)</h2>
+        <p>Wenn Sie den Hell- oder Dunkelmodus wählen, speichern wir Ihre Präferenz im <strong>localStorage</strong> Ihres Browsers unter dem Schlüssel <code>nb-theme</code>. Es werden keine personenbezogenen Profile erstellt.</p>
+        <p><strong>Rechtsgrundlage:</strong> Art. 6 Abs. 1 lit. f DSGVO (Nutzerfreundlichkeit).</p>
+        <p>Sie können die Speicherung löschen, indem Sie die Website-Daten in Ihrem Browser entfernen.</p>
+      </section>
+
+      <section class="legal-block">
+        <h2>5. Eingebettetes Spiel (Lumina)</h2>
+        <p>Auf unserer Website kann das Spiel <em>Lumina: Infinite Frontier</em> im Browser geladen werden. Dabei verbleiben Sie auf unserer Domain; es werden keine zusätzlichen Drittanbieter-Tracker von uns eingebunden.</p>
+        <p>Spielstände oder Einstellungen können lokal im Browser des Spiels gespeichert werden.</p>
+      </section>
+
+      <section class="legal-block">
+        <h2>6. Externe Links</h2>
+        <p>Beim Aufruf externer Angebote gelten die Datenschutzbestimmungen des jeweiligen Anbieters. Wir haben keinen Einfluss auf deren Datenverarbeitung.</p>
+      </section>
+
+      <section class="legal-block">
+        <h2>7. Bewerbungsformular</h2>
+        <p>Über die Seite <a href="karriere.html">Mitmachen</a> können Sie sich auf Hobby-Basis bewerben. Dabei verarbeiten wir die von Ihnen eingegebenen Daten (Name, E-Mail, gewählte Position, optional Portfolio-Link und Verfügbarkeit, Motivationstext) zur Prüfung und Beantwortung Ihrer Bewerbung.</p>
+        <p>Die Übermittlung erfolgt per E-Mail an <a href="mailto:hello@nachtblau-interactive.de">hello@nachtblau-interactive.de</a>. Technisch kann dabei die IP-Adresse des Absenders in Server-Logfiles des Hosters gespeichert werden.</p>
+        <p><strong>Rechtsgrundlage:</strong> Art. 6 Abs. 1 lit. a DSGVO (Einwilligung durch Absenden mit Datenschutz-Häkchen) und Art. 6 Abs. 1 lit. f DSGVO (Organisation des Hobby-Projekts).</p>
+        <p>Die Daten werden gelöscht, sobald die Bewerbung abschließend bearbeitet ist und keine berechtigten Gründe für eine längere Aufbewahrung bestehen.</p>
+      </section>
+
+      <section class="legal-block">
+        <h2>8. Kontakt per E-Mail</h2>
+        <p>Wenn Sie uns per E-Mail kontaktieren, verarbeiten wir die von Ihnen mitgeteilten Daten (z.&nbsp;B. E-Mail-Adresse, Name, Inhalt der Nachricht) zur Bearbeitung Ihrer Anfrage.</p>
+        <p><strong>Rechtsgrundlage:</strong> Art. 6 Abs. 1 lit. f DSGVO (Kommunikation) bzw. Art. 6 Abs. 1 lit. b DSGVO, sofern die Anfrage vertragsrelevant ist.</p>
+        <p>Die Daten werden gelöscht, sobald die Anfrage abschließend bearbeitet ist und keine gesetzlichen Aufbewahrungspflichten entgegenstehen.</p>
+      </section>
+
+      <section class="legal-block">
+        <h2>9. Admin-Bereich</h2>
+        <p>Der geschützte Admin-Bereich ist nur für autorisierte Personen der NachtBlau GbR zugänglich. Dabei können Session-Informationen (z.&nbsp;B. Login-Status) technisch verarbeitet werden.</p>
+      </section>
+
+      <section class="legal-block">
+        <h2>10. Ihre Rechte</h2>
+        <p>Sie haben gegenüber uns folgende Rechte hinsichtlich Ihrer personenbezogenen Daten:</p>
+        <ul class="legal-list">
+          <li>Auskunft (Art. 15 DSGVO)</li>
+          <li>Berichtigung (Art. 16 DSGVO)</li>
+          <li>Löschung (Art. 17 DSGVO)</li>
+          <li>Einschränkung der Verarbeitung (Art. 18 DSGVO)</li>
+          <li>Datenübertragbarkeit (Art. 20 DSGVO)</li>
+          <li>Widerspruch (Art. 21 DSGVO)</li>
+          <li>Beschwerde bei einer Aufsichtsbehörde (Art. 77 DSGVO)</li>
+        </ul>
+        <p>Anfragen richten Sie bitte an: <a href="mailto:hello@nachtblau-interactive.de">hello@nachtblau-interactive.de</a></p>
+      </section>
+
+      <section class="legal-block">
+        <h2>10. Änderungen</h2>
+        <p>Wir behalten uns vor, diese Datenschutzerklärung anzupassen, wenn sich die Website, technische Grundlagen oder rechtliche Anforderungen ändern.</p>
+      </section>
+
+      <p class="legal-updated">Stand: Juni 2026</p>
+    </article>
+  </main>
+
+  <footer class="footer footer-legal">
+    <div class="container footer-bar footer-bar-split">
+      <span>NachtBlau GbR · NachtBlau Interactive</span>
+      <nav class="footer-legal-nav">
+        <a href="index.html">Startseite</a>
+        <a href="impressum.html">Impressum</a>
+        <a href="datenschutz.html" aria-current="page">Datenschutz</a>
+      </nav>
+    </div>
+  </footer>
+
+  <script src="js/theme.js" type="module"></script>
+  <script src="js/countdown.js" type="module"></script>
+</body>
+</html>

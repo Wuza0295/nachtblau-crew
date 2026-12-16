@@ -1,0 +1,391 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>NachtBlau Interactive — Game Studio &amp; Publisher</title>
+  <meta name="description" content="NachtBlau Interactive — unabhängiges Spielestudio. Lumina: Infinite Frontier, Sci-Fi Voxel-Sandbox. Alpha spielbar, Release 2027.">
+  <meta property="og:title" content="NachtBlau Interactive — Spielestudio">
+  <meta property="og:description" content="Lumina: Infinite Frontier — Sci-Fi Sandbox vom NachtBlau-Team. Alpha jetzt spielbar.">
+  <meta property="og:type" content="website">
+  <meta name="theme-color" content="#050818">
+  <meta name="color-scheme" content="dark light">
+  <script>
+    (function () {
+      var m = localStorage.getItem('nb-theme');
+      if (!m && window.matchMedia('(prefers-color-scheme: light)').matches) m = 'light';
+      if (m === 'light') document.documentElement.setAttribute('data-theme', 'light');
+    })();
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="preload" href="css/style.css?v=13" as="style">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Plus+Jakarta+Sans:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css?v=13">
+  <link rel="icon" href="favicon.ico" sizes="32x32">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="favicon-32.png" type="image/png" sizes="32x32">
+  <link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="canonical" href="https://nachtblau-interactive.com/" />
+<link rel="stylesheet" href="/css/refresh-2027.css" />
+</head>
+<body>
+  <div class="bg-atmosphere" aria-hidden="true"></div>
+  <div class="bg-stars" aria-hidden="true"></div>
+  <div class="bg-vignette" aria-hidden="true"></div>
+
+  <div id="maintenance-overlay" class="maintenance hidden" role="alert">
+    <div class="maintenance-box">
+      <img src="assets/logo-mark.svg" alt="" width="48" height="48">
+      <h2 id="maint-title">Wartungsarbeiten</h2>
+      <p id="maint-msg">Wir sind gleich wieder da.</p>
+    </div>
+  </div>
+
+  <div class="site-top" id="site-top">
+    <aside class="release-bar" id="release-bar" aria-label="Lumina Release Countdown">
+      <div class="container release-bar-inner">
+        <div class="release-bar-start">
+          <div class="countdown" id="countdown" role="timer" aria-live="polite">
+            <div class="countdown-seg"><span class="countdown-val" data-unit="days">000</span><span class="countdown-lbl">Tage</span></div>
+            <div class="countdown-seg"><span class="countdown-val" data-unit="hours">00</span><span class="countdown-lbl">Std</span></div>
+            <div class="countdown-seg"><span class="countdown-val" data-unit="minutes">00</span><span class="countdown-lbl">Min</span></div>
+            <div class="countdown-seg"><span class="countdown-val" data-unit="seconds">00</span><span class="countdown-lbl">Sek</span></div>
+          </div>
+          <div class="release-bar-meta">
+            <span class="release-bar-kicker">Early Access</span>
+            <span class="release-bar-title">Lumina: Infinite Frontier</span>
+            <span class="release-bar-date">01. Januar 2027</span>
+          </div>
+        </div>
+        <p class="release-bar-released hidden">Release ist live</p>
+        <a href="#lumina" class="release-bar-link">Zum Spiel</a>
+      </div>
+    </aside>
+
+    <header class="header">
+      <nav class="nav container">
+        <a href="#home" class="logo" aria-label="NachtBlau Interactive">
+          <img src="assets/logo-mark.svg" alt="" class="logo-mark" width="38" height="38">
+          <span class="logo-lockup">
+            <span class="logo-brand"><span class="logo-nacht">Nacht</span><span class="logo-blau">Blau</span></span>
+            <span class="logo-role">Interactive <span class="logo-publisher">Studio &amp; Publisher</span></span>
+          </span>
+        </a>
+        <div class="nav-end">
+          <ul class="nav-links" id="nav-links"></ul>
+          <button type="button" class="theme-toggle" id="theme-toggle" aria-label="Hellmodus aktivieren" aria-pressed="false" title="Darstellung wechseln">
+            <span class="theme-toggle-track">
+              <span class="theme-toggle-thumb" aria-hidden="true"></span>
+              <svg class="theme-icon theme-icon-sun" viewBox="0 0 24 24" width="14" height="14" aria-hidden="true">
+                <circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="1.75"/>
+                <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round"/>
+              </svg>
+              <svg class="theme-icon theme-icon-moon" viewBox="0 0 24 24" width="14" height="14" aria-hidden="true">
+                <path d="M20 14.5A8.5 8.5 0 0 1 9.5 4 7 7 0 1 0 20 14.5z" fill="none" stroke="currentColor" stroke-width="1.75"/>
+              </svg>
+            </span>
+          </button>
+          <button class="nav-toggle" aria-label="Menü öffnen" aria-expanded="false">
+            <span></span><span></span><span></span>
+          </button>
+        </div>
+      </nav>
+    </header>
+  </div>
+
+  <main id="main-content">
+    <section id="home" class="hero-cinema">
+      <div class="hero-cinema-bg" aria-hidden="true">
+        <img src="assets/lumina-hero.svg" alt="" width="1600" height="900">
+        <div class="hero-cinema-scrim"></div>
+      </div>
+      <div class="container hero-cinema-wrap reveal">
+        <div class="hero-cinema-grid">
+          <div class="hero-cinema-content">
+            <p class="hero-game-kicker">Flaggschiff · Sci-Fi Sandbox</p>
+            <div class="title-plate">
+              <h1 class="hero-game-title">Lumina<span class="hero-game-sub">Infinite Frontier</span></h1>
+            </div>
+            <p class="hero-game-tagline" data-cfg="lumina.tagline">Sci-Fi Voxel-Sandbox · 5 Planeten · Frontier-System</p>
+            <p class="hero-game-desc" data-cfg="hero.description"></p>
+            <div class="hero-actions">
+              <a href="#play" class="btn btn-play btn-play-hero" data-cfg="hero.btnPlay">
+                <svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M8 5v14l11-7z" fill="currentColor"/></svg>
+                Alpha spielen
+              </a>
+              <a href="/lumina/" class="btn btn-secondary">Browserfassung</a>
+              <a href="karriere.html" class="btn btn-ghost" data-cfg="hero.btnPrimary">Mitmachen</a>
+            </div>
+            <ul class="hero-facts" id="hero-stats"></ul>
+          </div>
+          <aside class="hero-game-box" aria-label="Lumina Vorschau">
+            <div class="game-box-frame">
+              <img src="assets/lumina-hero.svg" alt="Lumina: Infinite Frontier" width="480" height="270">
+              <span class="game-box-live">Alpha · Spielbar</span>
+            </div>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <section class="titles-strip" aria-label="Spiele im Portfolio">
+      <div class="container titles-strip-inner">
+        <div class="titles-strip-head">
+          <span class="titles-strip-label">Portfolio</span>
+          <span class="titles-strip-count">Spiel · Buch · Projektprofile</span>
+        </div>
+        <div class="titles-strip-cards">
+          <a href="#lumina" class="title-card title-card-featured">
+            <div class="title-card-art">
+              <img src="assets/lumina-hero.svg" alt="" width="320" height="180">
+              <span class="title-card-play" aria-hidden="true">
+                <svg viewBox="0 0 24 24" width="20" height="20"><path d="M8 5v14l11-7z" fill="currentColor"/></svg>
+              </span>
+            </div>
+            <div class="title-card-body">
+              <span class="title-card-tag title-card-tag-live">In Entwicklung</span>
+              <strong>Lumina: Infinite Frontier</strong>
+              <span class="title-card-meta">Sci-Fi Voxel-Sandbox · Alpha spielbar</span>
+              <div class="game-rating-mini" data-game="lumina" aria-label="Community-Bewertung Lumina"></div>
+            </div>
+          </a>
+          <a href="symbiose.html" class="title-card title-card-symbiose">
+            <div class="title-card-art">
+              <img src="assets/symbiose-cover-card.jpg" alt="Symbiose: Der grüne Abgrund Band 1" width="320" height="180" loading="lazy" decoding="async">
+            </div>
+            <div class="title-card-body">
+          <span class="title-card-tag title-card-tag-live">Buch · Band 1</span>
+              <strong>Symbiose: Der grüne Abgrund</strong>
+              <span class="title-card-meta">Sci-Fi Roman · ab 2 €</span>
+            </div>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <section id="lumina" class="section section-game">
+      <div class="container">
+        <header class="section-head reveal">
+          <div>
+            <p class="publisher-credit">Entwickelt &amp; veröffentlicht von <span class="logo-nacht">Nacht</span><span class="logo-blau">Blau</span> Interactive</p>
+            <p class="section-kicker">Das Spiel</p>
+            <h2 id="play" class="section-h2">Lumina: Infinite Frontier</h2>
+            <p class="section-intro">Mine, baue und erkunde fremde Mondwelten — spielbar als Browser-Alpha. Early Access ab <strong>01. Januar 2027</strong>.</p>
+            <div class="game-rating reveal" data-game="lumina" id="rating-lumina"></div>
+          </div>
+          <div class="section-head-actions">
+            <a href="lumina/" class="btn btn-play btn-sm" id="lumina-demo" data-cfg="lumina.demoText">Spielen</a>
+            <a href="/lumina/" class="btn btn-secondary btn-sm">Browserfassung</a>
+          </div>
+        </header>
+
+        <div class="play-stage reveal" id="lumina-video-wrap">
+          <div class="lumina-poster" id="lumina-poster">
+            <img src="assets/lumina-hero.svg" alt="Lumina: Infinite Frontier — Sci-Fi Voxel-Welt" width="1280" height="720">
+            <div class="play-stage-overlay">
+              <button type="button" class="btn btn-play btn-lg btn-play-icon" id="lumina-load-btn">
+                <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M8 5v14l11-7z" fill="currentColor"/></svg>
+                Alpha starten
+              </button>
+            </div>
+          </div>
+          <div class="lumina-video-inner hidden" id="lumina-video-container">
+            <iframe id="lumina-embed" class="lumina-video-embed" title="Lumina Alpha" allow="fullscreen; pointer-lock; gamepad" allowfullscreen></iframe>
+          </div>
+          <div class="play-stage-bar">
+            <span class="play-status" id="hero-status-pill">Alpha v0.5</span>
+            <span id="video-caption">Lumina — Alpha v0.5</span>
+            <span class="play-hint">WASD · Maus · E · ESC</span>
+            <button type="button" class="btn btn-ghost btn-sm hidden" id="lumina-fullscreen-btn">Vollbild</button>
+          </div>
+        </div>
+
+        <div class="game-features reveal" id="lumina-features"></div>
+
+        <div class="media-block reveal">
+          <div class="media-block-head">
+            <h3 class="media-block-title">Screenshots</h3>
+            <span class="media-block-hint">Lumina · Infinite Frontier</span>
+          </div>
+          <div class="media-gallery" id="media-gallery"></div>
+        </div>
+
+        <div class="platforms-bar reveal" id="platforms-bar">
+          <span class="platforms-bar-label">Verfügbar auf</span>
+          <div class="platforms-bar-list" id="lumina-platforms-bar"></div>
+        </div>
+
+        <div class="game-details reveal">
+          <article class="game-panel">
+            <h3>Über das Spiel</h3>
+            <div class="tag-group">
+              <span class="tag tag-accent" data-cfg="lumina.genre">Sci-Fi Sandbox</span>
+              <span class="tag" data-cfg="lumina.release">Early Access 2027</span>
+            </div>
+            <p class="game-panel-text" data-cfg="lumina.description"></p>
+            <div class="info-sub">
+              <span class="info-label">Plattformen</span>
+              <div class="tag-group" id="lumina-platforms"></div>
+            </div>
+          </article>
+          <article class="game-panel">
+            <h3>Planeten</h3>
+            <div class="planet-grid" id="lumina-planets"></div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="nightscope" class="section section-alt section-game">
+      <div class="container">
+        <header class="section-head reveal">
+          <div>
+            <p class="publisher-credit">Entwickelt von <span class="logo-nacht">Nacht</span><span class="logo-blau">Blau</span> Interactive</p>
+            <p class="section-kicker">Das Spiel</p>
+            <h2 id="nightscope-play" class="section-h2">NightScope: Aim in the Dark</h2>
+            <p class="section-intro" data-cfg="nightscope.tagline">HD 3D-Shooter · 5 Missionen · Lokaler Koop</p>
+            <div class="game-rating reveal" data-game="nightscope" id="rating-nightscope"></div>
+          </div>
+          <div class="section-head-actions">
+            <a href="nightscope/" class="btn btn-play btn-sm" id="nightscope-demo" data-cfg="nightscope.demoText">Spielen</a>
+          </div>
+        </header>
+
+        <div class="play-stage reveal" id="nightscope-video-wrap">
+          <div class="lumina-poster" id="nightscope-poster">
+            <picture>
+              <source srcset="assets/nightscope-hero.webp" type="image/webp">
+              <img src="assets/nightscope-hero.jpg" alt="NightScope — Aim in the Dark" width="1280" height="720" loading="lazy" decoding="async">
+            </picture>
+            <div class="play-stage-overlay">
+              <button type="button" class="btn btn-play btn-lg btn-play-icon" id="nightscope-load-btn">
+                <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M8 5v14l11-7z" fill="currentColor"/></svg>
+                Alpha starten
+              </button>
+            </div>
+          </div>
+          <div class="lumina-video-inner hidden" id="nightscope-video-container">
+            <iframe id="nightscope-embed" class="lumina-video-embed" title="NightScope Alpha" allow="fullscreen; pointer-lock; gamepad" allowfullscreen></iframe>
+          </div>
+          <div class="play-stage-bar">
+            <span class="play-status" id="nightscope-status-pill">Alpha v1.0</span>
+            <span id="nightscope-video-caption">NightScope — Alpha v1.0</span>
+            <span class="play-hint">WASD · Maus · Leertaste · ESC</span>
+            <button type="button" class="btn btn-ghost btn-sm hidden" id="nightscope-fullscreen-btn">Vollbild</button>
+          </div>
+        </div>
+
+        <div class="game-features reveal" id="nightscope-features"></div>
+
+        <div class="platforms-bar reveal" id="nightscope-platforms-bar">
+          <span class="platforms-bar-label">Verfügbar auf</span>
+          <div class="platforms-bar-list" id="nightscope-platforms-bar-list"></div>
+        </div>
+
+        <div class="game-details reveal">
+          <article class="game-panel">
+            <h3>Über das Spiel</h3>
+            <div class="tag-group">
+              <span class="tag tag-accent" data-cfg="nightscope.genre">3D Shooter</span>
+              <span class="tag" data-cfg="nightscope.release">Alpha · Browser</span>
+            </div>
+            <p class="game-panel-text" data-cfg="nightscope.description"></p>
+            <div class="info-sub">
+              <span class="info-label">Plattformen</span>
+              <div class="tag-group" id="nightscope-platforms"></div>
+            </div>
+          </article>
+          <article class="game-panel">
+            <h3>Missionen</h3>
+            <div class="planet-grid" id="nightscope-missions"></div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="studio" class="section section-studio">
+      <div class="container">
+        <header class="section-head reveal">
+          <div>
+            <p class="section-kicker">Das Studio</p>
+            <h2 class="section-h2">Nacht<span class="logo-blau">Blau</span> Interactive</h2>
+            <p class="section-intro" data-cfg="vision.subtitle"></p>
+          </div>
+        </header>
+
+        <blockquote class="studio-manifest reveal">
+          <p>Wir entwickeln und veröffentlichen Sci-Fi-Erlebnisse — von der ersten Alpha bis zum Release.</p>
+        </blockquote>
+
+        <div class="studio-grid reveal">
+          <div class="studio-card" id="vision-pillars"></div>
+          <div class="studio-card studio-card-projects">
+            <h3 data-cfg="projects.title">Pipeline</h3>
+            <div class="info-list" id="project-grid"></div>
+            <a class="btn btn-ghost" href="/projekte/">Alle Projektprofile ansehen</a>
+          </div>
+        </div>
+
+        <div class="cta-band reveal">
+          <div>
+            <h3 class="cta-band-title">Werde Teil des Teams</h3>
+            <p data-cfg="careers.teaser"></p>
+          </div>
+          <a href="karriere.html" class="btn btn-play">Mitmachen</a>
+        </div>
+      </div>
+    </section>
+
+    <section id="updates" class="section section-alt">
+      <div class="container">
+        <header class="section-head reveal">
+          <div>
+            <p class="section-kicker">Devlog</p>
+            <h2 class="section-h2" data-cfg="updates.title">Aus dem Studio</h2>
+            <p class="section-intro" data-cfg="updates.subtitle"></p>
+          </div>
+        </header>
+        <div class="patch-notes" id="devlog-timeline"></div>
+      </div>
+    </section>
+
+    <section id="contact" class="section">
+      <div class="container">
+        <div class="contact-panel reveal">
+          <div>
+            <p class="section-kicker">Presse &amp; Feedback</p>
+            <h2 class="section-h2" data-cfg="contact.title">Kontakt</h2>
+            <p class="section-intro" data-cfg="contact.subtitle"></p>
+            <a href="mailto:hello@nachtblau-interactive.de" class="contact-mail" id="contact-email" data-cfg="contact.email">hello@nachtblau-interactive.de</a>
+            <p class="contact-note">NachtBlau GbR · <a href="impressum.html">Impressum</a> · <a href="datenschutz.html">Datenschutz</a></p>
+          </div>
+          <div class="contact-aside" id="contact-social"></div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer-row">
+      <a href="#home" class="footer-brand footer-brand-lockup">
+        <img src="assets/logo-mark.svg" alt="" width="32" height="32" class="logo-mark">
+        <span class="logo-lockup logo-lockup-footer">
+          <span class="logo-brand"><span class="logo-nacht">Nacht</span><span class="logo-blau">Blau</span></span>
+          <span class="logo-role">Interactive <span class="logo-publisher">Studio &amp; Publisher</span></span>
+        </span>
+      </a>
+      <nav class="footer-nav" id="footer-links"></nav>
+    </div>
+    <div class="container footer-meta">
+      <p data-cfg="footer.text"></p>
+      <span><a href="impressum.html">Impressum</a> · <a href="datenschutz.html">Datenschutz</a></span>
+    </div>
+  </footer>
+
+  <script src="js/theme.js" type="module"></script>
+  <script src="js/site.js?v=20261216r5" type="module"></script>
+  <script src="js/studio.js" type="module"></script>
+  <script src="js/main.js" type="module"></script>
+</body>
+</html>
