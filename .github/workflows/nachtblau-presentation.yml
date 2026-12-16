@@ -1,0 +1,22 @@
+name: NachtBlau presentation checks
+on:
+  push:
+    branches: [codex/production-sync-20261216]
+  pull_request:
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: deployment/nachtblau-2027/interactive-astro
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+          cache: npm
+          cache-dependency-path: deployment/nachtblau-2027/interactive-astro/package-lock.json
+      - run: npm ci
+      - run: npm run verify
