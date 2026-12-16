@@ -4,6 +4,6 @@ The public frontend snapshot records the deployed Crew and Interactive presentat
 
 The Interactive Astro project builds the project catalogue and detail pages. Run npm ci and npm run verify in interactive-astro. Deploy only the catalogue, its project pages and the referenced Astro assets into the existing site. The generated index and legal placeholder pages are not replacements for the live applications.
 
-The Crew repository application is the PR #45 development baseline. The live Crew frontend uses a different build and PHP backend. The production overlay preserves that frontend and applies the domain metadata, sitemap, robots and accessibility refinements independently. The public frontend snapshot cannot rebuild the original live Crew bundle.
+The Crew production source is maintained separately on the `codex/crew-production-20261216` branch, based on the matching original application source. The public snapshot here records the actual deployed HTML shell and assets. The source branch integrates the PR #45 improvements while retaining the existing PHP community endpoints. Its locked build reproduces the 100 newly deployed asset hashes. The original HTML shell is retained on the hosting service.
 
 Deployment and rollback require the private verified hosting snapshot and local FTPS keychain. Neither is included here. Restore only the files changed by the release after checking current remote hashes. Existing accounts, databases and game runtimes must remain intact.
