@@ -9,6 +9,7 @@ export type Project = {
   href?: string;
   hrefLabel?: string;
   version?: string;
+  image?: { src: string; alt: string; caption: string; width: number; height: number };
 };
 
 export const projects: Project[] = [
@@ -23,12 +24,14 @@ export const projects: Project[] = [
     slug: 'twilight-crown', name: 'Twilight Crown', category: 'Spiel',
     status: 'In Entwicklung', group: 'development', version: 'Defold 2.4.2 · Entwicklungsstand',
     summary: 'Ein Spielprojekt mit einer laufenden Defold-Entwicklung.',
+    image: { src: '/media/twilight-crown-title.webp', alt: 'Titelgrafik mit einer Burg unter dem Mond', caption: 'Titelgrafik aus dem Projekt', width: 1024, height: 896 },
     detail: 'Der dokumentierte Defold-Stand befindet sich in der Entwicklung. Die ältere Godot-Fassung 2.0.0 im bisherigen Launcher ist davon getrennt. Für den neuen Stand liegt keine bestätigte öffentliche Veröffentlichung vor.',
   },
   {
     slug: 'gezeitenarchiv', name: 'Gezeitenarchiv', category: 'Spiel',
     status: 'In Entwicklung', group: 'development', version: '0.6.0 · technischer Zwischenstand',
     summary: 'Ein Spielprojekt auf Basis von Defold und Lua.',
+    image: { src: '/media/gezeitenarchiv-runtime.webp', alt: 'Laufzeitansicht von Gezeitenarchiv in Windried bei Regen', caption: 'Laufzeitansicht · technischer Zwischenstand 0.6.0', width: 1440, height: 810 },
     detail: 'Der technische Gameplay-Zwischenstand enthält offene Aufgaben für die visuelle Gestaltung und die Laufzeitprüfung. Eine veröffentlichte Releasefassung ist nicht bestätigt.',
   },
   {

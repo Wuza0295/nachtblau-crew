@@ -77,12 +77,8 @@ s=s.replace('hello@nacht-nacht-blau.de','hello@nachtblau-interactive.de')
 cfg=json.loads(s)
 for social in cfg.get('contact',{}).get('social',[]):
  if social.get('url')=='https://lumina-frontier.itch.io':social['enabled']=False
-# Remove the invalid game-store target from the site-facing configuration.
-if cfg['lumina'].get('playUrl')=='https://lumina-frontier.itch.io':
- cfg['lumina']['playUrl']='/lumina/'
- cfg['lumina']['playText']='Browserfassung'
-# Retain the original formatting except for the explicitly corrected values.
-s=s.replace('"playUrl": "https://lumina-frontier.itch.io"','"playUrl": "/lumina/"').replace('"playText": "itch.io"','"playText": "Browserfassung"')
+# Preserve the Lumina configuration. The public Interactive navigation and
+# presentation no longer render its unverified store URL.
 s=re.sub(r'(\{\s*"label":\s*"itch.io",\s*"url":\s*"https://lumina-frontier.itch.io",\s*"enabled":\s*)true',r'\g<1>false',s)
 s=s.replace('"url": "https://lumina-frontier.itch.io"','"url": ""')
 for social in cfg['contact']['social']:
@@ -104,7 +100,7 @@ write(interactive,'css/refresh-2027.css',"""/* Presentation refinements for the 
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
 """)
 # Only the catalogue and its generated project pages are deployed from Astro.
-for f in [astro/'projekte/index.html',*sorted(p for p in (astro/'projekte').glob('*.html') if p.name!='index.html'),*sorted((astro/'_astro').glob('*'))]:
+for f in [astro/'projekte/index.html',*sorted(p for p in (astro/'projekte').glob('*.html') if p.name!='index.html'),*sorted((astro/'_astro').glob('*')),*sorted((astro/'media').glob('*'))]:
  if f.is_file():
   if f == astro/'projekte/index.html':
    write(interactive,'projekte/index.html',f.read_text().replace('https://nachtblau-interactive.com/projekte.html','https://nachtblau-interactive.com/projekte/'))

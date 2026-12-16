@@ -9,6 +9,10 @@ const { project } = Astro.props;
     <p class="eyebrow">{project.category} · Projektprofil</p>
     <h1>{project.name}</h1>
     <p class="mono">{project.status}{project.version ? ` · ${project.version}` : ''}</p>
+    {project.image && <figure class="project-image">
+      <img src={project.image.src} alt={project.image.alt} width={project.image.width} height={project.image.height} loading="lazy" decoding="async" />
+      <figcaption>{project.image.caption}</figcaption>
+    </figure>}
     <p class="body">{project.detail}</p>
     <div class="actions detail-actions"><a class="button secondary" href="/projekte/">← Zur Projektübersicht</a>{project.href && <a class="button" href={project.href} target={project.href.startsWith("https://") ? "_blank" : undefined} rel={project.href.startsWith("https://") ? "noopener noreferrer" : undefined}>{project.hrefLabel}</a>}</div>
   </article>
