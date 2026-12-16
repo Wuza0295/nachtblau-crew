@@ -1,0 +1,51 @@
+---
+import Base from '../layouts/Base.astro';
+import articles from '../data/screen-feed.json';
+const categories = ['Gaming','PC & Hardware','Technologie','Konsolen','Serien & Filme','Kostenlose Spiele','Sales & Angebote','NachtBlau-Projekte'];
+const years = [...new Set(articles.map(a => a.published.slice(0,4)))].sort().reverse();
+const format = (date: string) => new Intl.DateTimeFormat('de-DE',{dateStyle:'long',timeZone:'Europe/Berlin'}).format(new Date(date));
+---
+<Base title="Screen & Play — NachtBlau Interactive" description="Redaktion, Themen und gekennzeichnete Nachrichtenquellen von NachtBlau Screen & Play.">
+  <section class="hero">
+    <p class="eyebrow">NachtBlau · Redaktion</p>
+    <h1>Screen <span class="muted">&amp; Play.</span></h1>
+    <p class="hero-copy">Spiele, Technik und Bildschirmkultur. Der redaktionelle Rhythmus ist für Mittwoch, Freitag und Sonntag vorgesehen.</p>
+    <div class="actions"><a class="button" href="#nachrichten">Nachrichten ansehen</a><a class="button secondary" href="/projekte/">Studio-Projekte</a></div>
+  </section>
+  <section class="section">
+    <div class="section-head"><div><p class="eyebrow">Themen</p><h2>Redaktionsbereiche</h2></div></div>
+    <div class="grid">{categories.map(c => <div class="editorial-panel"><span class="mono">{c}</span></div>)}</div>
+  </section>
+  <section class="section" id="nachrichten">
+    <div class="section-head"><div><p class="eyebrow">Quellenfeed</p><h2>Nachrichten und Archiv</h2></div></div>
+    <p class="section-intro">Automatisch übernommene externe Meldungen aus dem Crew-Newsfeed. Quellen und Datum stehen bei jedem Eintrag. Die Meldungen sind keine eigenen redaktionellen Beiträge.</p>
+    <div class="filters">
+      <label>Kategorie<select id="category-filter"><option value="">Alle Kategorien</option>{categories.map(c => <option value={c}>{c}</option>)}</select></label>
+      <label>Jahr<select id="year-filter"><option value="">Alle Jahre</option>{years.map(y => <option value={y}>{y}</option>)}</select></label>
+    </div>
+    <div class="editorial-list" id="article-list">
+      {articles.map(a => <article data-category={a.category} data-year={a.published.slice(0,4)}>
+        <p class="mono">{a.category} · <time datetime={a.published}>{format(a.published)}</time></p>
+        <h3><a href={a.url} rel="noopener noreferrer">{a.title}</a></h3><p class="section-intro">Quelle: {a.source}</p>
+      </article>)}
+    </div>
+    <p id="empty-feed" class="notice" hidden>Für diese Auswahl liegen keine Meldungen vor.</p>
+  </section>
+</Base>
+<script>
+  const category = document.querySelector<HTMLSelectElement>('#category-filter');
+  const year = document.querySelector<HTMLSelectElement>('#year-filter');
+  const items = [...document.querySelectorAll<HTMLElement>('#article-list article')];
+  function filter() {
+    let count = 0;
+    for (const item of items) {
+      item.hidden = Boolean((category?.value && item.dataset.category !== category.value) || (year?.value && item.dataset.year !== year.value));
+      if (!item.hidden) count++;
+    }
+    const empty = document.querySelector<HTMLElement>('#empty-feed');
+    if (empty) empty.hidden = count > 0;
+  }
+  category?.addEventListener('change', filter);
+  year?.addEventListener('change', filter);
+  filter();
+</script>

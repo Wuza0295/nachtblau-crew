@@ -3,7 +3,7 @@ const STORAGE_KEY = 'nb-theme';
 export function getColorMode() {
   const stored = localStorage.getItem(STORAGE_KEY);
   if (stored === 'light' || stored === 'dark') return stored;
-  return window.matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark';
+  return 'dark';
 }
 
 export function applyColorMode(mode) {
@@ -36,11 +36,7 @@ function initThemeToggle() {
 
   document.getElementById('theme-toggle')?.addEventListener('click', toggleColorMode);
 
-  window.matchMedia('(prefers-color-scheme: light)').addEventListener('change', (e) => {
-    if (!localStorage.getItem(STORAGE_KEY)) {
-      applyColorMode(e.matches ? 'light' : 'dark');
-    }
-  });
+
 }
 
 initThemeToggle();

@@ -24,7 +24,7 @@ const canonical = new URL(Astro.url.pathname === '/projekte.html' || Astro.url.p
     <a class="skip-link" href="#main-content">Zum Inhalt springen</a>
     <header class="topbar">
       <a class="brand" href="/" aria-label="NachtBlau Startseite"><span class="brand-mark">N</span><span>NACHT<span class="muted">BLAU</span><small>INTERACTIVE</small></span></a>
-      <nav aria-label="Hauptnavigation"><a href="/projekte/">Projekte</a><a href="/symbiose.html">Symbiose</a><a href="/karriere.html">Karriere</a></nav>
+      <nav aria-label="Hauptnavigation"><a href="/">Studio</a><a href="/projekte/">Projekte</a><a href="/screen-play.html">Screen &amp; Play</a><a href="/symbiose.html">Symbiose</a><a href="/karriere.html">Karriere</a></nav>
     </header>
     <main id="main-content"><slot /></main>
     <footer><a class="brand small-brand" href="/">NACHT<span class="muted">BLAU</span></a><span>Unabhängige Spiele, Welten und Ideen.</span><div><a href="/impressum.html">Impressum</a><a href="/datenschutz.html">Datenschutz</a></div></footer>
@@ -43,4 +43,31 @@ const canonical = new URL(Astro.url.pathname === '/projekte.html' || Astro.url.p
   a:focus-visible,button:focus-visible,input:focus-visible{outline:3px solid var(--teal);outline-offset:4px;border-radius:5px}
   .topbar nav a,footer a{padding-block:8px}
   @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
+</style>
+
+<style is:global>
+  :root{--teal:#70e1e4;--blue:#8eb8ff;--line:#88b9ed30;--muted:#a9bad0}
+  body{background:radial-gradient(ellipse at 75% -10%,#153856 0,transparent 50%),#070d19}
+  .topbar{position:sticky;top:0;z-index:5;height:auto;min-height:74px;background:#080f1de8;backdrop-filter:blur(18px);border-bottom:1px solid #6eb9ed38}
+  .brand-mark{background:linear-gradient(145deg,#193c62,#0b192c);box-shadow:inset 0 1px #bdefff40,0 0 24px #399fea20}
+  .topbar nav{align-items:center;flex-wrap:wrap;justify-content:flex-end;gap:clamp(10px,2vw,28px)}
+  .topbar nav a{position:relative}.topbar nav a:hover:after{content:"";position:absolute;bottom:0;left:0;right:0;height:2px;background:var(--teal)}
+  .hero{position:relative;isolation:isolate;padding-top:clamp(62px,9vw,132px);padding-bottom:clamp(44px,6vw,90px)}
+  .hero:before{content:"";position:absolute;z-index:-1;inset:0;pointer-events:none;background:repeating-linear-gradient(0deg,transparent 0 4px,#70dfff09 5px 6px),linear-gradient(115deg,transparent 55%,#52c9e417 56%,transparent 57%);mask-image:linear-gradient(to bottom,#000,transparent)}
+  h1{letter-spacing:-.065em}.muted{color:#8fbdff}
+  .eyebrow,.mono{color:#78e1e5;letter-spacing:.14em}
+  .card{position:relative;overflow:hidden;background:linear-gradient(140deg,#14283dde,#0b1728e8);border:1px solid #84bcf332;box-shadow:inset 0 1px #ffffff0c,0 12px 30px #00000024;transition:transform .2s,border-color .2s,box-shadow .2s}
+  .card:hover,.card:focus-within{border-color:#72e5e47a;box-shadow:inset 0 1px #ffffff1c,0 12px 35px #0f80c52b}
+  .pill{background:#102b40;border-color:#70e1e44a;color:#b9f1f0}
+  .button{background:#80e2e8;color:#061a27}.button:hover{color:#061a27;background:#a5f2f4}.button.secondary{color:#e5efff;background:#102338;border-color:#80bfff48}
+  .project-image img{border-radius:16px;box-shadow:0 12px 40px #0005}
+  .detail-facts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:24px 0}
+  .detail-facts>div,.editorial-panel{background:linear-gradient(135deg,#14283d,#0c1726);border:1px solid var(--line);border-radius:16px;padding:18px}
+  .detail-facts dt{color:var(--teal);font-size:11px;text-transform:uppercase;letter-spacing:.1em}.detail-facts dd{margin:6px 0 0;color:#e3edfa}
+  .editorial-list{display:grid;gap:12px}.editorial-list article{padding:16px;border:1px solid var(--line);border-radius:12px;background:#102033}
+  .editorial-list a{color:#a7d7ff;text-decoration:underline;text-underline-offset:3px}
+  .filters{display:flex;flex-wrap:wrap;gap:12px;margin:18px 0}.filters label{display:grid;gap:4px;color:var(--muted);font-size:13px}
+  .filters select{padding:9px;border-radius:8px;background:#102033;color:#eaf4ff;border:1px solid var(--line)}
+  @media(max-width:680px){.topbar{padding:12px 18px;gap:12px;align-items:flex-start;flex-direction:column}.topbar nav{justify-content:flex-start;font-size:12px;gap:12px}.detail-facts{grid-template-columns:1fr}}
+  @media(prefers-reduced-motion:reduce){.card{transition:none}}
 </style>

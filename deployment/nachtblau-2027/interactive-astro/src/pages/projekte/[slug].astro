@@ -14,6 +14,19 @@ const { project } = Astro.props;
       <figcaption>{project.image.caption}</figcaption>
     </figure>}
     <p class="body">{project.detail}</p>
+    {(project.slug === 'twilight-crown' || project.slug === 'gezeitenarchiv') && <section>
+      <h2>Entwicklung und Plattformen</h2>
+      <dl class="detail-facts">
+        <div><dt>Technik</dt><dd>Defold · Lua</dd></div>
+        <div><dt>Planungsziel</dt><dd>14.01.2027, 10:45 Uhr (Berlin)</dd></div>
+        <div><dt>Build-Stand</dt><dd>{project.slug === 'twilight-crown' ? 'Linux x86_64 und Web als Entwicklungsbundles dokumentiert' : 'Linux- und ARM64-Kandidaten dokumentiert'}</dd></div>
+        <div><dt>Veröffentlichung</dt><dd>Termin ist ein Ziel. Freigabe und Downloads stehen aus.</dd></div>
+      </dl>
+      <h2>Versionshistorie und Roadmap</h2>
+      {project.slug === 'twilight-crown'
+        ? <p class="body">2.4.2 überarbeitet Kronenhof und Figurenanimationen. 2.4.1 ergänzt sichtbare Aktionszustände, 2.4.0 weitere Szenen und Bewegungsrichtungen. Offen bleiben die visuelle Überarbeitung weiterer Regionen und die vollständige Abnahme auf Zielgeräten.</p>
+        : <p class="body">0.6.0 ist der technische Entwicklungsstand. Die Arbeiten konzentrieren sich auf Weltansicht, Starterauswahl und die Grafik der Lotsenbucht. Eine vollständige Kampagne und Plattformabnahme bleiben offen.</p>}
+    </section>}
     <div class="actions detail-actions"><a class="button secondary" href="/projekte/">← Zur Projektübersicht</a>{project.href && <a class="button" href={project.href} target={project.href.startsWith("https://") ? "_blank" : undefined} rel={project.href.startsWith("https://") ? "noopener noreferrer" : undefined}>{project.hrefLabel}</a>}</div>
   </article>
 </Base>

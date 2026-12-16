@@ -12,8 +12,10 @@
     "check:links": "node scripts/check-links.mjs",
     "check": "astro check",
     "check:html": "node scripts/check-html.mjs",
-    "verify": "npm run check && npm run build && npm run check:html && npm run check:links",
-    "astro": "astro"
+    "verify": "npm run check && npm run build && npm run check:html && npm run check:links && npm run test:feed",
+    "astro": "astro",
+    "news:refresh": "node scripts/update-screen-feed.mjs",
+    "test:feed": "node --test scripts/screen-feed.test.mjs"
   },
   "dependencies": {
     "@astrojs/sitemap": "^3.7.8",

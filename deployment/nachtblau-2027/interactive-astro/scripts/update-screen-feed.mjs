@@ -1,0 +1,13 @@
+import { readFile, writeFile } from 'node:fs/promises';
+import { normalizeFeed } from './screen-feed.mjs';
+const file = new URL('../src/data/screen-feed.json', import.meta.url);
+const response = await fetch('https://nachtblau-crew.de/api/news.php', {signal:AbortSignal.timeout(20000)});
+if (!response.ok) throw new Error('Feed HTTP ' + response.status);
+const fresh = normalizeFeed(await response.json());
+if (!fresh.length) throw new Error('Empty feed; existing archive retained');
+const old = JSON.parse(await readFile(file, 'utf8'));
+const merged = new Map(old.map(a => [a.url,a]));
+for (const item of fresh) merged.set(item.url,item);
+const entries = [...merged.values()].sort((a,b) => b.published.localeCompare(a.published));
+await writeFile(file, JSON.stringify(entries,null,2)+'\n');
+console.log('Archive entries:', entries.length);

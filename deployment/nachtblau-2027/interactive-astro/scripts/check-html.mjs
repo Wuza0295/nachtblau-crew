@@ -16,6 +16,10 @@ const errors = [];
 for (const file of htmlFiles) {
   const html = await readFile(file, 'utf8');
   const relative = path.relative(root, file);
+  if (/<meta http-equiv="refresh" content="0;url=\/projekte\/hybrixon.html"/i.test(html)) {
+    if (!html.includes('rel="canonical" href="https://nachtblau-interactive.com/projekte/hybrixon.html"') || !html.includes('name="robots" content="noindex"')) errors.push(relative + ': invalid legacy redirect');
+    continue;
+  }
   const required = [
     ['German document language', /<html\b[^>]*\blang="de"/i],
     ['page title', /<title>[^<]+<\/title>/i],
@@ -48,8 +52,8 @@ if (!robots.includes('Sitemap: https://nachtblau-interactive.com/sitemap-index.x
 }
 const sitemap = await readFile(path.join(root, 'sitemap-0.xml'), 'utf8');
 const sitemapUrls = [...sitemap.matchAll(/<loc>([^<]+)<\/loc>/g)].map((match) => match[1]);
-if (sitemapUrls.length !== htmlFiles.length) {
-  errors.push(`sitemap-0.xml: expected ${htmlFiles.length} pages, found ${sitemapUrls.length}`);
+if (sitemapUrls.length !== htmlFiles.length - 1) {
+  errors.push(`sitemap-0.xml: expected ${htmlFiles.length - 1} pages, found ${sitemapUrls.length}`);
 }
 for (const url of sitemapUrls) {
   const parsed = new URL(url);

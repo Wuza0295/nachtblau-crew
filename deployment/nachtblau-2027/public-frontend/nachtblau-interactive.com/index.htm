@@ -13,7 +13,7 @@
   <script>
     (function () {
       var m = localStorage.getItem('nb-theme');
-      if (!m && window.matchMedia('(prefers-color-scheme: light)').matches) m = 'light';
+      // Use the studio dark theme until the visitor chooses a theme.
       if (m === 'light') document.documentElement.setAttribute('data-theme', 'light');
     })();
   </script>
@@ -28,6 +28,7 @@
   <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="canonical" href="https://nachtblau-interactive.com/" />
 <link rel="stylesheet" href="/css/refresh-2027.css" />
+<link rel="stylesheet" href="/css/studio-2027.css?v=1" />
 </head>
 <body>
   <div class="bg-atmosphere" aria-hidden="true"></div>
@@ -73,6 +74,7 @@
           </span>
         </a>
         <div class="nav-end">
+          <a class="nb-editorial-link" href="/screen-play.html">Screen &amp; Play</a>
           <ul class="nav-links" id="nav-links"></ul>
           <button type="button" class="theme-toggle" id="theme-toggle" aria-label="Hellmodus aktivieren" aria-pressed="false" title="Darstellung wechseln">
             <span class="theme-toggle-track">
@@ -134,6 +136,7 @@
         <div class="titles-strip-head">
           <span class="titles-strip-label">Portfolio</span>
           <span class="titles-strip-count">Spiel · Buch · Projektprofile</span>
+          <a class="nb-editorial-link" href="/screen-play.html">Screen &amp; Play öffnen ↗</a>
         </div>
         <div class="titles-strip-cards">
           <a href="#lumina" class="title-card title-card-featured">
@@ -358,6 +361,15 @@
             <h2 class="section-h2" data-cfg="contact.title">Kontakt</h2>
             <p class="section-intro" data-cfg="contact.subtitle"></p>
             <a href="mailto:hello@nachtblau-interactive.de" class="contact-mail" id="contact-email" data-cfg="contact.email">hello@nachtblau-interactive.de</a>
+            <form id="nb-contact-form" class="nb-contact-form">
+              <label>Name <input name="name" minlength="2" maxlength="100" required autocomplete="name"></label>
+              <label>E-Mail <input name="email" type="email" maxlength="320" required autocomplete="email"></label>
+              <label>Nachricht <textarea name="message" minlength="20" maxlength="8000" required rows="5"></textarea></label>
+              <label class="nb-consent"><input name="privacy" type="checkbox" value="1" required> Ich habe die <a href="/datenschutz.html">Datenschutzhinweise</a> gelesen.</label>
+              <label hidden>Website <input name="website" tabindex="-1" autocomplete="off"></label>
+              <button type="submit" class="btn btn-play">Nachricht senden</button>
+              <p id="nb-contact-status" role="status" aria-live="polite"></p>
+            </form>
             <p class="contact-note">NachtBlau GbR · <a href="impressum.html">Impressum</a> · <a href="datenschutz.html">Datenschutz</a></p>
           </div>
           <div class="contact-aside" id="contact-social"></div>
@@ -387,5 +399,6 @@
   <script src="js/site.js?v=20261216r5" type="module"></script>
   <script src="js/studio.js" type="module"></script>
   <script src="js/main.js" type="module"></script>
+<script src="/js/contact-form.js" defer></script>
 </body>
 </html>
