@@ -4,11 +4,12 @@ export const SITE = {
   tagline: "Deine Gaming Community für PC, Konsolen, Steam und mehr.",
   description:
     "NachtBlau Crew – Deine Gaming Community für PC, Konsolen, Steam und mehr. Aktuelle News, kostenlose Spiele und ein aktives Forum.",
+  url: "https://nachtblau-crew.de",
   logoUrl: "/assets/logo-67f5a046.svg",
   heroBgUrl:
     "https://d2xsxph8kpxj0f.cloudfront.net/310519663739653758/PbtcqHtcftAKnwDnhmoduf/nachtblau-hero-bg-HgRTyjrF5BBTepdctiJ8Mj.webp",
   webspaceUrl: "https://nacht-blau.de",
-  webspaceLabel: "NachtBlau Webspace",
+  webspaceLabel: "NachtBlau Projektseite",
   githubUrl: "https://github.com/Wuza0295/nachtblau-crew",
   githubOrgUrl: "https://github.com/Wuza0295",
   githubLabel: "GitHub Repository",
@@ -20,7 +21,7 @@ export const EXTERNAL_LINKS = [
   {
     href: SITE.webspaceUrl,
     label: SITE.webspaceLabel,
-    description: "Offizielle Website der NachtBlau GbR mit Infos zum Projekt und Team.",
+    description: "Die Hauptseite von NachtBlau mit Übersicht über das Projekt und sein Netzwerk.",
     external: true,
   },
   {

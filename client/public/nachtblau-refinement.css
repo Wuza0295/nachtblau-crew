@@ -1,0 +1,7 @@
+/* Accessible focus and motion preferences for the existing community app. */
+.gradient-text{background-image:linear-gradient(110deg,#b6d3ff 5%,#759cff 52%,#72ded4 100%);-webkit-background-clip:text;background-clip:text}
+.dark .bg-card{box-shadow:0 12px 36px -24px #020617bb}
+.dark .text-glow{text-shadow:0 0 32px #689cff40}
+:focus-visible{outline:2px solid #8eb8ff!important;outline-offset:3px}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
+@media(max-width:640px){.flex.items-start.justify-between.mb-10{flex-wrap:wrap;gap:12px}.flex.items-start.justify-between.mb-10>*{min-width:0;max-width:100%}}
