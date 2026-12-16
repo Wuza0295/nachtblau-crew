@@ -37,6 +37,15 @@ try {
         crew_json(['user' => $user ? crew_public_user($user) : null]);
     }
 
+    if ($method === 'POST' && in_array($action, ['register', 'login', 'resend'], true)) {
+        $ip = (string) ($_SERVER['REMOTE_ADDR'] ?? 'unknown');
+        $emailKey = crew_normalize_email((string) ($body['email'] ?? ''));
+        if (!crew_rate_allowed($pdo, $action . ':ip:' . $ip, 30)
+            || !crew_rate_allowed($pdo, $action . ':email:' . $emailKey, 10)) {
+            crew_json(['error' => 'Zu viele Versuche. Bitte versuche es später erneut.'], 429);
+        }
+    }
+
     if ($method === 'POST' && $action === 'register') {
         $name = trim((string) ($body['name'] ?? ''));
         $email = crew_normalize_email((string) ($body['email'] ?? ''));
@@ -126,6 +135,7 @@ try {
         crew_session_start();
         session_regenerate_id(true);
         $_SESSION['crew_user_id'] = (int) $user['id'];
+        $_SESSION['crew_password_fingerprint'] = hash('sha256', (string) $user['password_hash']);
         crew_json(['user' => crew_public_user($user)]);
     }
 

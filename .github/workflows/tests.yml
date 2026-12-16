@@ -40,5 +40,8 @@ jobs:
       - name: Run tests
         run: pnpm test
 
+      - name: Test isolated PHP authentication
+        run: python3 scripts/test-crew-auth.py .
+
       - name: Build
         run: pnpm build

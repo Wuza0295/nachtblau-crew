@@ -138,6 +138,7 @@ export default function Login() {
           {pending ? "Wird angemeldet…" : "Anmelden"}
         </Button>
       </form>
+      <p className="text-center text-sm"><Link href="/passwort-zuruecksetzen" className="text-primary hover:underline">Passwort vergessen?</Link></p>
       <p className="text-center text-sm text-muted-foreground">
         Noch kein Konto?{" "}
         <Link href="/registrieren" className="font-medium text-primary hover:underline">

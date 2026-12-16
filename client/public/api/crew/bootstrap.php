@@ -156,6 +156,19 @@ function crew_pdo(array $config): PDO
 
 function crew_migrate(PDO $pdo): void
 {
+    // Separate, short-lived records for password recovery and request throttling.
+    $pdo->exec('CREATE TABLE IF NOT EXISTS crew_password_resets (
+        token_hash VARCHAR(64) PRIMARY KEY,
+        user_id BIGINT NOT NULL,
+        expires_at BIGINT NOT NULL,
+        used_at BIGINT NULL
+    )');
+    $pdo->exec('CREATE TABLE IF NOT EXISTS crew_rate_limits (
+        bucket VARCHAR(64) PRIMARY KEY,
+        attempts INTEGER NOT NULL,
+        window_start BIGINT NOT NULL
+    )');
+
     $driver = (string) $pdo->getAttribute(PDO::ATTR_DRIVER_NAME);
     if ($driver === 'mysql') {
         $pdo->exec(
@@ -261,7 +274,9 @@ function crew_session_start(): void
         'httponly' => true,
         'samesite' => 'Lax',
     ]);
-    session_start();
+    if (!@session_start()) {
+        throw new RuntimeException('Die Sitzung konnte nicht gestartet werden.');
+    }
 }
 
 function crew_current_user(PDO $pdo): ?array
@@ -271,7 +286,28 @@ function crew_current_user(PDO $pdo): ?array
     if (!is_int($id) && !(is_string($id) && ctype_digit($id))) {
         return null;
     }
-    return crew_find_user_by_id($pdo, (int) $id);
+    $user = crew_find_user_by_id($pdo, (int) $id);
+    if (!$user) {
+        unset($_SESSION['crew_user_id'], $_SESSION['crew_password_fingerprint']);
+        return null;
+    }
+    $fingerprint = hash('sha256', (string) $user['password_hash']);
+    $stored = $_SESSION['crew_password_fingerprint'] ?? null;
+    if (is_string($stored)) {
+        $valid = hash_equals($fingerprint, $stored);
+    } else {
+        // Older sessions remain valid until this account has used recovery.
+        $check = $pdo->prepare('SELECT COUNT(*) FROM crew_password_resets WHERE user_id = ? AND used_at IS NOT NULL');
+        $check->execute([(int) $id]);
+        $valid = (int) $check->fetchColumn() === 0;
+    }
+    if (!$valid) {
+        unset($_SESSION['crew_user_id'], $_SESSION['crew_password_fingerprint']);
+        session_regenerate_id(true);
+        return null;
+    }
+    $_SESSION['crew_password_fingerprint'] = $fingerprint;
+    return $user;
 }
 
 function crew_token_raw(): string
@@ -525,7 +561,7 @@ function crew_deliver(PDO $pdo, array $user, array $config): array
         $note = $emailSent
             ? 'mail() hat die Nachricht angenommen, SMTP ist nicht konfiguriert'
             : 'keine E-Mail verschickt';
-        crew_log('Bestätigungslink für ' . $user['email'] . ' (' . $note . '): ' . $confirmUrl);
+        crew_log('E-Mail-Bestätigung konnte nicht zugestellt werden (' . $note . ').');
     }
 
     return [
@@ -533,4 +569,24 @@ function crew_deliver(PDO $pdo, array $user, array $config): array
         'emailSent' => $emailSent,
         'devConfirmationUrl' => (!$emailSent && !empty($config['expose_confirmation_url'])) ? $confirmUrl : null,
     ];
+}
+
+function crew_rate_allowed(PDO $pdo, string $key, int $limit, int $seconds = 900): bool
+{
+    $bucket = hash('sha256', $key);
+    $now = time();
+    try {
+        $pdo->prepare('INSERT INTO crew_rate_limits (bucket, attempts, window_start) VALUES (?, 0, ?)')->execute([$bucket, $now]);
+    } catch (PDOException $error) {
+        if ((string) $error->getCode() !== '23000') {
+            throw $error;
+        }
+    }
+    $pdo->prepare('UPDATE crew_rate_limits SET
+        attempts = CASE WHEN window_start <= ? THEN 1 ELSE attempts + 1 END,
+        window_start = CASE WHEN window_start <= ? THEN ? ELSE window_start END
+        WHERE bucket = ?')->execute([$now - $seconds, $now - $seconds, $now, $bucket]);
+    $read = $pdo->prepare('SELECT attempts FROM crew_rate_limits WHERE bucket = ?');
+    $read->execute([$bucket]);
+    return (int) $read->fetchColumn() <= $limit;
 }

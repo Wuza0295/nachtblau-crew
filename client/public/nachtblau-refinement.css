@@ -5,3 +5,17 @@
 :focus-visible{outline:2px solid #8eb8ff!important;outline-offset:3px}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
 @media(max-width:640px){.flex.items-start.justify-between.mb-10{flex-wrap:wrap;gap:12px}.flex.items-start.justify-between.mb-10>*{min-width:0;max-width:100%}}
+
+/* Crew retains its owl, game typography and live community components. */
+#crew-hero{isolation:isolate;background:radial-gradient(ellipse at 50% 0%,#16366a 0%,transparent 55%),linear-gradient(150deg,#071326,#080e1a 72%,#072635)!important}
+#crew-hero::before{content:"";position:absolute;inset:0;pointer-events:none;z-index:1;opacity:.34;background:repeating-linear-gradient(0deg,transparent 0 3px,#79dfff15 4px 5px),linear-gradient(90deg,transparent 49.8%,#58d8ff25 50%,transparent 50.2%);mask-image:linear-gradient(to bottom,#000,transparent 85%)}
+#crew-hero::after{content:"";position:absolute;inset:auto 0 0;height:2px;pointer-events:none;background:linear-gradient(90deg,transparent,#438bff,#74e4e0,transparent);z-index:2}
+#crew-hero>.container{padding-top:clamp(25px,4vw,62px);padding-bottom:clamp(24px,3vw,48px)}
+#crew-hero h1{font-size:clamp(1.65rem,4.2vw,3.8rem);line-height:1.12;white-space:normal;text-wrap:balance;letter-spacing:-.045em;margin-top:12px}
+#crew-hero .logo-bob{width:clamp(56px,6vw,86px);height:clamp(56px,6vw,86px)}
+#crew-hero .game-pill{border-radius:12px;box-shadow:0 6px 26px #397fff33}
+.crew-transmission{display:flex;justify-content:space-between;align-items:center;gap:12px;max-width:440px;margin:18px auto 0;padding:9px 14px;border:1px solid #78cfff40;background:linear-gradient(120deg,#102744dd,#0a1828bd);border-radius:12px;color:#afd5e8;font:600 10px/1.5 ui-monospace,monospace;letter-spacing:.08em}
+.crew-transmission i{display:inline-block;width:7px;height:7px;border-radius:50%;background:#74e4e0;box-shadow:0 0 10px #74e4e0;margin-right:5px}
+.play-card{border:1px solid #80bbff29!important;border-radius:16px!important;background:linear-gradient(145deg,#132439,#0a1422)!important;box-shadow:0 12px 30px #02061760}
+.dark .card-glow:hover{border-color:#65d9ee88!important}
+@media(max-width:480px){.crew-transmission{font-size:9px;letter-spacing:0}#crew-hero>.container{padding-inline:16px}}

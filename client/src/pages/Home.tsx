@@ -42,7 +42,7 @@ function PixelSpark({ className }: { className?: string }) {
 function HeroSection() {
   return (
     <section
-      className="relative overflow-hidden border-b border-white/8"
+      id="crew-hero" className="relative overflow-hidden border-b border-white/8"
       style={{
         background:
           "radial-gradient(ellipse 70% 90% at 50% -10%, oklch(0.34 0.14 265 / 0.5) 0%, transparent 58%), radial-gradient(ellipse 28% 40% at 12% 80%, oklch(0.55 0.16 330 / 0.16) 0%, transparent 70%), radial-gradient(ellipse 32% 40% at 90% 70%, oklch(0.45 0.14 230 / 0.2) 0%, transparent 70%), oklch(0.14 0.03 262)",
@@ -72,8 +72,8 @@ function HeroSection() {
             Die Eule zockt mit
           </p>
           <span className="inline-flex items-center gap-1.5 rounded-full border border-emerald-400/30 bg-emerald-400/10 px-2 py-0.5 text-[10px] text-emerald-300">
-            <span className="h-1.5 w-1.5 rounded-full bg-emerald-400 animate-pulse" />
-            im Spiel
+            <span className="h-1.5 w-1.5 rounded-full bg-cyan-300" />
+            Community
           </span>
         </div>
 
@@ -110,18 +110,9 @@ function HeroSection() {
           </Link>
         </div>
 
-        <div className="game-hud mx-auto mt-3 flex max-w-sm items-center justify-between px-4 py-1.5 text-[11px] text-muted-foreground">
-          <span>
-            <span className="font-semibold text-foreground">17</span> Loot
-          </span>
-          <span className="text-[#ffb3c7]">✦</span>
-          <span>
-            <span className="font-semibold text-foreground">25</span> Intel
-          </span>
-          <span className="text-[#9ad8ff]">✦</span>
-          <span>
-            <span className="font-semibold text-foreground">63</span> Crew
-          </span>
+        <div className="crew-transmission" aria-label="Community-Bereiche">
+          <span><i aria-hidden="true" /> CREW / COMMUNITY</span>
+          <span>NEWS · FORUM · SPIELE</span>
         </div>
 
         <nav className="mt-2.5 flex flex-wrap items-center justify-center gap-2">

@@ -19,6 +19,7 @@ const Profile = lazy(() => import("./pages/Profile"));
 const ProfileRedirect = lazy(() => import("./pages/ProfileRedirect"));
 const About = lazy(() => import("./pages/About"));
 const Login = lazy(() => import("./pages/Login"));
+const PasswordReset = lazy(() => import("./pages/PasswordReset"));
 const Register = lazy(() => import("./pages/Register"));
 const ConfirmEmail = lazy(() => import("./pages/ConfirmEmail"));
 const SocialHub = lazy(() => import("./pages/social/SocialHub"));
@@ -78,6 +79,7 @@ function Router() {
               <Route path="/ueber-uns" component={About} />
               <Route path="/anmelden" component={Login} />
               <Route path="/registrieren" component={Register} />
+              <Route path="/passwort-zuruecksetzen" component={PasswordReset} />
               <Route path="/email-bestaetigen" component={ConfirmEmail} />
               <Route path="/404" component={NotFound} />
               <Route component={NotFound} />
