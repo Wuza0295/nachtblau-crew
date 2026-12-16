@@ -28,7 +28,7 @@ for name in ('index.html','index.htm'):
  assert 'assets/index-' in s and '</head>' in s
  s=s.replace('content="https://nacht-blau.de"','content="https://nachtblau-crew.de/"')
  s=re.sub(r'<script\s+defer\s+src="%VITE_ANALYTICS_ENDPOINT%/umami"[^>]*></script>','',s,flags=re.S)
- s=s.replace('</head>','<link rel="canonical" href="https://nachtblau-crew.de/" />\n<link rel="stylesheet" href="/nachtblau-refinement.css" />\n</head>',1)
+ s=s.replace('</head>','<link rel="canonical" href="https://nachtblau-crew.de/" />\n<link rel="stylesheet" href="/nachtblau-refinement.css?v=20261216r8" />\n</head>',1)
  write(crew,name,s)
 write(crew,'robots.txt','User-agent: *\nAllow: /\n\nSitemap: https://nachtblau-crew.de/sitemap.xml\n')
 routes=['/','/free-games','/news','/forum','/portal','/ueber-uns']
@@ -39,6 +39,7 @@ write(crew,'nachtblau-refinement.css',"""/* Accessible focus and motion preferen
 .gradient-text{background-image:linear-gradient(110deg,#b6d3ff 5%,#759cff 52%,#72ded4 100%);-webkit-background-clip:text;background-clip:text}
 .dark .bg-card{box-shadow:0 12px 36px -24px #020617bb}
 .dark .text-glow{text-shadow:0 0 32px #689cff40}
+@media(max-width:640px){.flex.items-start.justify-between.mb-10{flex-wrap:wrap;gap:12px}.flex.items-start.justify-between.mb-10>*{min-width:0;max-width:100%}}
 :focus-visible{outline:2px solid #8eb8ff!important;outline-offset:3px}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
 """)
