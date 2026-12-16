@@ -4,7 +4,7 @@ on:
   pull_request:
     branches: [main]
   push:
-    branches: [main, codex/crew-production-20261216]
+    branches: [main, codex/crew-final-20261216]
 
 permissions:
   contents: read

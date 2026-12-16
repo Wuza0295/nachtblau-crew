@@ -353,7 +353,7 @@ function FeatureBanner() {
               <Icon className="h-4 w-4" />
             </div>
             <div className="text-left">
-              <h3 className="text-sm font-bold text-foreground">{title}</h3>
+              <p className="text-sm font-bold text-foreground">{title}</p>
               <p className="text-xs text-muted-foreground">{desc}</p>
             </div>
           </div>

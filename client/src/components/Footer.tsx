@@ -92,7 +92,7 @@ export default function Footer() {
                 href={SITE.gamerPowerUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="text-primary hover:underline"
+                className="text-primary underline underline-offset-2 hover:no-underline"
               >
                 GamerPower.com
               </a>
@@ -101,7 +101,7 @@ export default function Footer() {
                 href={SITE.githubUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="text-primary hover:underline"
+                className="text-primary underline underline-offset-2 hover:no-underline"
               >
                 GitHub
               </a>
@@ -151,7 +151,7 @@ export default function Footer() {
               GitHub
             </a>
             <span className="text-border">·</span>
-            <span className="text-primary/60">Powered by the Night 🌙</span>
+            <span className="text-muted-foreground">Powered by the Night 🌙</span>
           </div>
         </div>
       </div>

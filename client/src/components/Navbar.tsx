@@ -172,7 +172,7 @@ export default function Navbar() {
                   <Button
                     id="nav-login"
                     size="sm"
-                    className="bg-primary hover:bg-primary/80 text-primary-foreground font-semibold shadow-lg shadow-primary/20 transition-all duration-200"
+                    className="bg-[#75d9f5] hover:bg-[#a1e8fa] text-[#061728] font-semibold shadow-lg shadow-primary/20 transition-all duration-200"
                   >
                     <Gamepad2 className="mr-2 h-4 w-4" />
                     Anmelden
