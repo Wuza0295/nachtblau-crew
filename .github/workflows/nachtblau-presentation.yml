@@ -1,7 +1,7 @@
 name: NachtBlau presentation checks
 on:
   push:
-    branches: [codex/interactive-final-20261216]
+    branches: [codex/interactive-final-20261216, codex/project-inventory-20261217]
   pull_request:
 permissions:
   contents: read
@@ -20,5 +20,6 @@ jobs:
           cache-dependency-path: deployment/nachtblau-2027/interactive-astro/package-lock.json
       - run: npm ci
       - run: npm run verify
+      - run: npm run check:catalog
       - name: Test PHP forms in isolation
         run: python3 ../interactive-backend/tests/test-forms.py
