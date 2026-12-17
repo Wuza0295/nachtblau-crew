@@ -18,7 +18,8 @@
     "evidence": [
       "https://nachtblau-interactive.com/projekte/twilight-crown.html",
       "https://launcher.nachtblau-interactive.com/twilight-crown-godot-web/"
-    ]
+    ],
+    "description": "Ein Spielprojekt mit laufender Defold-Entwicklung."
   },
   {
     "slug": "gezeitenarchiv",
@@ -38,7 +39,8 @@
     "downloads": [],
     "evidence": [
       "https://nachtblau-interactive.com/projekte/gezeitenarchiv.html"
-    ]
+    ],
+    "description": "Ein Pixelspiel in Entwicklung mit Defold und Lua."
   },
   {
     "slug": "bluepole-grand-prix",
@@ -58,7 +60,8 @@
     "downloads": [],
     "evidence": [
       "https://launcher.nachtblau-interactive.com/bluepole/"
-    ]
+    ],
+    "description": "Historische Webpräsentation eines Rennspiels."
   },
   {
     "slug": "iron-front",
@@ -78,7 +81,8 @@
     "downloads": [],
     "evidence": [
       "https://iron-front.nachtblau-interactive.com/"
-    ]
+    ],
+    "description": "Historische Spielpräsentation mit ungeklärter weiterer Entwicklung."
   },
   {
     "slug": "polaris-os",
@@ -98,7 +102,8 @@
     "downloads": [],
     "evidence": [
       "https://nachtblau-interactive.com/polaris-os/"
-    ]
+    ],
+    "description": "Ein Betriebssystemprojekt mit offenen technischen Prüfungen."
   },
   {
     "slug": "hybrixon",
@@ -118,7 +123,8 @@
     "downloads": [],
     "evidence": [
       "https://hybrixon.com/"
-    ]
+    ],
+    "description": "Eine eigenständige Social-Plattform mit PHP und SQLite."
   },
   {
     "slug": "lumina",
@@ -138,7 +144,8 @@
     "downloads": [],
     "evidence": [
       "https://nachtblau-interactive.com/lumina/"
-    ]
+    ],
+    "description": "Minecraft-Projekt mit Java- und Bedrock-Betrieb sowie einer Browserpräsentation."
   },
   {
     "slug": "screen-and-play",
@@ -158,7 +165,8 @@
     "downloads": [],
     "evidence": [
       "https://nachtblau-interactive.com/screen-play.html"
-    ]
+    ],
+    "description": "Redaktionelle Themen zu Spielen, Hardware und Medien."
   },
   {
     "slug": "space-striker-3d",
@@ -179,7 +187,8 @@
     "evidence": [
       "https://nachtblau-interactive.itch.io/space-striker-3d",
       "https://nachtblau-interactive.itch.io/"
-    ]
+    ],
+    "description": "Ein auf itch.io veröffentlichtes Windows-Spiel mit Godot."
   },
   {
     "slug": "nightscope",
@@ -199,7 +208,8 @@
     "downloads": [],
     "evidence": [
       "https://nachtblau-interactive.com/nightscope/"
-    ]
+    ],
+    "description": "Eine historische browserbasierte Spielpräsentation."
   },
   {
     "slug": "symbiose",
@@ -219,7 +229,8 @@
     "downloads": [],
     "evidence": [
       "https://nachtblau-interactive.com/symbiose.html"
-    ]
+    ],
+    "description": "Buch und Illustrationsgalerie aus dem NachtBlau-Portfolio."
   },
   {
     "slug": "auralis-os",
@@ -248,7 +259,8 @@
     ],
     "evidence": [
       "https://launcher.nachtblau-interactive.com/auralis-os/"
-    ]
+    ],
+    "description": "Eine technische ReactOS-basierte x86-Vorschau."
   },
   {
     "slug": "nachtblau-crew",
@@ -268,7 +280,8 @@
     "downloads": [],
     "evidence": [
       "https://nachtblau-crew.de/"
-    ]
+    ],
+    "description": "Community mit Forum, Nachrichten und Benutzerkonten."
   },
   {
     "slug": "nachtblau-interactive",
@@ -288,7 +301,8 @@
     "downloads": [],
     "evidence": [
       "https://nachtblau-interactive.com/"
-    ]
+    ],
+    "description": "Studio-Webseite für Spiele, Systeme und Geschichten."
   },
   {
     "slug": "nachtblau-hub",
@@ -308,7 +322,8 @@
     "downloads": [],
     "evidence": [
       "https://launcher.nachtblau-interactive.com/"
-    ]
+    ],
+    "description": "Launcher und Präsentationsoberfläche für NachtBlau-Projekte."
   },
   {
     "slug": "lumina-launcher",
@@ -328,6 +343,7 @@
     "downloads": [],
     "evidence": [
       "https://launcher.nachtblau-interactive.com/downloads/"
-    ]
+    ],
+    "description": "Historischer Desktop-Launcher für Lumina."
   }
 ]

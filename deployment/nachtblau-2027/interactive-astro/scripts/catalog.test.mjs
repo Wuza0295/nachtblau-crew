@@ -7,7 +7,7 @@ test('unique, safe slugs and evidenced classifications', () => {
   for (const p of projects) {
     assert.match(p.slug, /^[a-z0-9]+(?:-[a-z0-9]+)*$/);
     assert.ok(['aktiv','pausiert','eingestellt','abgeschlossen','archiviert','ungeklaert'].includes(p.status));
-    for (const key of ['activity','published','development','technology','issues','next']) assert.ok(p[key], p.slug + ':' + key);
+    for (const key of ['description','activity','published','development','technology','issues','next']) assert.ok(p[key], p.slug + ':' + key);
     assert.equal(new URL(p.website).protocol, 'https:');
   }
 });
