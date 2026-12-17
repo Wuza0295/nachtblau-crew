@@ -37,6 +37,7 @@ const NAV_LINKS = [
 ];
 
 const EXTERNAL_NAV_LINKS = [
+  { href: "https://nachtblau-interactive.com/projekte/", label: "Projekte", icon: Gamepad2 },
   { href: SITE.webspaceUrl, label: "Webspace", icon: Globe },
   { href: SITE.githubUrl, label: "GitHub", icon: Github },
 ];
@@ -174,6 +175,8 @@ export default function Navbar() {
               variant="ghost"
               size="sm"
               className="lg:hidden"
+              aria-label={menuOpen ? "Menü schließen" : "Menü öffnen"}
+              aria-expanded={menuOpen}
               onClick={() => setMenuOpen(!menuOpen)}
             >
               {menuOpen ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}

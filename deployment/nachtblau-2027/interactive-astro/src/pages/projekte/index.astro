@@ -1,26 +1,30 @@
 ---
 import Base from '../../layouts/Base.astro';
-import { projects } from '../../data/projects';
-const groups = [
-  { id: 'available', title: 'Verfügbare Präsentationen' },
-  { id: 'development', title: 'In Entwicklung' },
-  { id: 'unverified', title: 'Weitere Projekte und Prüfstände' },
+import { projects, statusLabels, type ProjectStatus } from '../../data/projects';
+const groups: { id: string; title: string; statuses: ProjectStatus[]; empty: string }[] = [
+  { id: 'aktuell', title: 'Aktuelle Projekte', statuses: ['aktiv'], empty: 'Derzeit keine bestätigten aktiven Projekte.' },
+  { id: 'pausiert', title: 'Pausierte Projekte', statuses: ['pausiert'], empty: 'Derzeit keine bestätigten Pausen.' },
+  { id: 'abgeschlossen', title: 'Abgeschlossene Projekte', statuses: ['abgeschlossen'], empty: 'Derzeit keine bestätigten Abschlüsse.' },
+  { id: 'archiv', title: 'Projektarchiv', statuses: ['eingestellt', 'archiviert'], empty: 'Derzeit keine als Ganzes bestätigten Archivprojekte. Historische Versionen stehen in den jeweiligen Profilen.' },
+  { id: 'ungeklaert', title: 'Ungeklärte Projekte', statuses: ['ungeklaert'], empty: 'Keine ungeklärten Projekte.' },
 ];
 ---
-<Base title="Projekte — NachtBlau Interactive" description="Spiele, Technologien und Geschichten von NachtBlau Interactive mit ihrem belegten Entwicklungsstand.">
+<Base title="Projekte — NachtBlau Interactive" description="NachtBlau-Projekte mit belegten Entwicklungsständen, historischen Versionen und offenen Prüfungen.">
   <section class="hero">
-    <p class="eyebrow">NachtBlau Interactive · Portfolio</p>
+    <p class="eyebrow">NachtBlau Interactive · Portfolio 2027</p>
     <h1>Unsere <span class="muted">Projekte.</span></h1>
-    <p class="hero-copy">Spiele, Systeme und Geschichten. Entdecke die Projekte und ihre aktuellen Entwicklungsstände.</p>
+    <p class="hero-copy">Spiele, Anwendungen und Geschichten mit nachvollziehbarem Entwicklungsstand. Erreichbare Seiten allein belegen keine laufende Entwicklung.</p>
+    <nav class="actions" aria-label="Projektkategorien">{groups.map(g => <a class="button secondary" href={'#' + g.id}>{g.title}</a>)}</nav>
   </section>
-  {groups.map((group) => <section class="section" id={group.id}>
-    <div class="section-head"><h2>{group.title}</h2></div>
-    <div class="grid">
-      {projects.filter((p) => p.group === group.id).map((p) => <article class="card">
-        <div class="card-top"><span class="mono">{p.category}</span><span class="pill">{p.status}</span></div>
+  {groups.map(g => {
+    const entries = projects.filter(p => g.statuses.includes(p.status));
+    return <section class="section" id={g.id}>
+      <div class="section-head"><h2>{g.title}</h2><span class="mono">{entries.length} Projekte</span></div>
+      {entries.length ? <div class="grid">{entries.map(p => <article class="card">
+        <div class="card-top"><span class="mono">{p.category}</span><span class="pill">{statusLabels[p.status]}</span></div>
         <h3>{p.name}</h3><p>{p.summary}</p>
-        <div class="card-foot"><span>{p.version ?? 'Projektprofil'}</span><a href={'/projekte/' + p.slug + '.html'}>Details ansehen ↗</a></div>
-      </article>)}
-    </div>
-  </section>)}
+        <div class="card-foot"><span>{p.development === 'Unbekannt' ? 'Stand offen' : p.development}</span><a href={'/projekte/' + p.slug}>Details ansehen ↗</a></div>
+      </article>)}</div> : <p class="notice">{g.empty}</p>}
+    </section>
+  })}
 </Base>

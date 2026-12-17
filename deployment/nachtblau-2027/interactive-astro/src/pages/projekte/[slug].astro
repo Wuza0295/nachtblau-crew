@@ -1,32 +1,36 @@
 ---
 import Base from '../../layouts/Base.astro';
-import { projects } from '../../data/projects';
-export function getStaticPaths() { return projects.map((project) => ({ params: { slug: project.slug }, props: { project } })); }
+import { projects, statusLabels } from '../../data/projects';
+export function getStaticPaths() { return projects.map(project => ({ params: { slug: project.slug }, props: { project } })); }
 const { project } = Astro.props;
+const facts = [
+  ['Entwicklungsstatus', statusLabels[project.status]],
+  ['Letzter Nachweis', project.activity],
+  ['Veröffentlichung', project.published],
+  ['Entwicklungsstand', project.development],
+  ['Technik', project.technology],
+  ['Plattformen', project.platforms],
+  ['Builds', project.builds],
+  ['Medien', project.media],
+];
 ---
 <Base title={`${project.name} — NachtBlau Interactive`} description={project.summary}>
   <article class="detail">
     <p class="eyebrow">{project.category} · Projektprofil</p>
     <h1>{project.name}</h1>
-    <p class="mono">{project.status}{project.version ? ` · ${project.version}` : ''}</p>
+    <p class="body">{project.summary}</p>
     {project.image && <figure class="project-image">
       <img src={project.image.src} alt={project.image.alt} width={project.image.width} height={project.image.height} loading="lazy" decoding="async" />
       <figcaption>{project.image.caption}</figcaption>
     </figure>}
-    <p class="body">{project.detail}</p>
-    {(project.slug === 'twilight-crown' || project.slug === 'gezeitenarchiv') && <section>
-      <h2>Entwicklung und Plattformen</h2>
-      <dl class="detail-facts">
-        <div><dt>Technik</dt><dd>Defold · Lua</dd></div>
-        <div><dt>Planungsziel</dt><dd>14.01.2027, 10:45 Uhr (Berlin)</dd></div>
-        <div><dt>Build-Stand</dt><dd>{project.slug === 'twilight-crown' ? 'Linux x86_64 und Web als Entwicklungsbundles dokumentiert' : 'Linux- und ARM64-Kandidaten dokumentiert'}</dd></div>
-        <div><dt>Veröffentlichung</dt><dd>Termin ist ein Ziel. Freigabe und Downloads stehen aus.</dd></div>
-      </dl>
-      <h2>Versionshistorie und Roadmap</h2>
-      {project.slug === 'twilight-crown'
-        ? <p class="body">2.4.2 überarbeitet Kronenhof und Figurenanimationen. 2.4.1 ergänzt sichtbare Aktionszustände, 2.4.0 weitere Szenen und Bewegungsrichtungen. Offen bleiben die visuelle Überarbeitung weiterer Regionen und die vollständige Abnahme auf Zielgeräten.</p>
-        : <p class="body">0.6.0 ist der technische Entwicklungsstand. Die Arbeiten konzentrieren sich auf Weltansicht, Starterauswahl und die Grafik der Lotsenbucht. Eine vollständige Kampagne und Plattformabnahme bleiben offen.</p>}
-    </section>}
-    <div class="actions detail-actions"><a class="button secondary" href="/projekte/">← Zur Projektübersicht</a>{project.href && <a class="button" href={project.href} target={project.href.startsWith("https://") ? "_blank" : undefined} rel={project.href.startsWith("https://") ? "noopener noreferrer" : undefined}>{project.hrefLabel}</a>}</div>
+    <section><h2>Projektstand</h2>
+      <dl class="detail-facts">{facts.map(([label, value]) => <div><dt>{label}</dt><dd>{value}</dd></div>)}</dl>
+    </section>
+    <section><h2>Prüfstand und offene Aufgaben</h2><p class="body">{project.issues}</p><p class="body">{project.next}</p></section>
+    <div class="actions detail-actions">
+      <a class="button secondary" href="/projekte/">← Zur Projektübersicht</a>
+      {!project.website.startsWith('https://nachtblau-interactive.com/projekte/') && <a class="button" href={project.website} target="_blank" rel="noopener noreferrer">Projektseite öffnen ↗</a>}
+      {project.downloads.map(d => <a class="button secondary" href={d.url} target="_blank" rel="noopener noreferrer">{d.label} ↗</a>)}
+    </div>
   </article>
 </Base>

@@ -1,6 +1,6 @@
 ---
 import Base from '../layouts/Base.astro';
-import { projects } from '../data/projects';
+import { projects, statusLabels } from '../data/projects';
 ---
 <Base title="NachtBlau Interactive — Spiele & Welten" description="Entdecke Spiele, digitale Welten und Experimente von NachtBlau Interactive. Projektstände werden transparent gekennzeichnet.">
   <section class="hero">
@@ -10,14 +10,15 @@ import { projects } from '../data/projects';
     <div class="actions"><a class="button" href="#projekte">Projekte entdecken <span aria-hidden="true">↘</span></a><a class="button secondary" href="https://launcher.nachtblau-interactive.com/">Zum Launcher ↗</a></div>
   </section>
   <section class="section" id="projekte">
-    <div class="section-head"><div><p class="eyebrow">Portfolio</p><h2>Aktuelle Projektübersicht</h2></div><p class="section-intro">Projektstatus und Links sind nach ihrem belegten Stand ausgewiesen. Eine öffentliche Seite allein gilt nicht als Aktivitätsnachweis.</p></div>
+    <div class="section-head"><div><p class="eyebrow">Portfolio</p><h2>Aktive Projekte</h2></div><p class="section-intro">Projektstatus und Links sind nach ihrem belegten Stand ausgewiesen. Eine öffentliche Seite allein gilt nicht als Aktivitätsnachweis.</p></div>
     <div class="grid">
-      {projects.map((project) => <article class="card">
-        <div class="card-top"><span class="mono">{project.category}</span><span class="pill">{project.status}</span></div>
+      {projects.filter(p => p.status === 'aktiv').map((project) => <article class="card">
+        <div class="card-top"><span class="mono">{project.category}</span><span class="pill">{statusLabels[project.status]}</span></div>
         <h3>{project.name}</h3><p>{project.summary}</p>
-        <div class="card-foot"><span>{project.version ?? 'Projektprofil'}</span><a href={`/projekte/${project.slug}.html`}>Details ansehen ↗</a></div>
+        <div class="card-foot"><span>{project.development}</span><a href={`/projekte/${project.slug}`}>Details ansehen ↗</a></div>
       </article>)}
     </div>
+    <div class="actions"><a class="button secondary" href="/projekte/">Alle Projekte und historische Stände ↗</a></div>
     <p class="notice"><strong>Transparenz:</strong> Bei Projekten mit widersprüchlichen oder fehlenden Quellen nennen wir den Prüfstand ausdrücklich. Unbestätigte Serveradressen, Releases und Downloadlinks werden nicht angezeigt.</p>
   </section>
 </Base>

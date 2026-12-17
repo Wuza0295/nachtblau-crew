@@ -1,6 +1,6 @@
 ---
 const { title = 'NachtBlau Interactive', description = 'Spiele, Welten und Experimente von NachtBlau Interactive.' } = Astro.props;
-const canonical = new URL(Astro.url.pathname === '/projekte.html' || Astro.url.pathname === '/projekte' ? '/projekte/' : Astro.url.pathname, Astro.site);
+const canonical = new URL(Astro.url.pathname === '/projekte.html' || Astro.url.pathname === '/projekte' ? '/projekte/' : Astro.url.pathname.startsWith('/projekte/') ? Astro.url.pathname.replace(/\.html$/, '') : Astro.url.pathname, Astro.site);
 ---
 <!doctype html>
 <html lang="de">

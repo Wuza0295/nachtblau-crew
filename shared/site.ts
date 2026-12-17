@@ -19,6 +19,7 @@ export const SITE = {
 } as const;
 
 export const EXTERNAL_LINKS = [
+  { href: "https://nachtblau-interactive.com/projekte/", label: "Projektkatalog", description: "Belegte Projektstände und historische Versionen.", external: true },
   {
     href: SITE.webspaceUrl,
     label: SITE.webspaceLabel,

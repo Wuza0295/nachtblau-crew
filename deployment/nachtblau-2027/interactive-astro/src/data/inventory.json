@@ -1,0 +1,333 @@
+[
+  {
+    "slug": "twilight-crown",
+    "name": "Twilight Crown",
+    "category": "Spiel",
+    "status": "aktiv",
+    "technology": "Defold / Lua",
+    "activity": "17.12.2026 · GitHub 898938f",
+    "published": "Godot 2.0.0 · historischer Launcher",
+    "development": "Defold 2.4.2",
+    "platforms": "Linux x86_64, Web · Entwicklungsbundles",
+    "builds": "Linux- und Web-Kandidaten, kein freigegebener Defold-Release",
+    "media": "Runtime-Titelmenü lokal",
+    "website": "https://nachtblau-interactive.com/projekte/twilight-crown",
+    "issues": "Godot-Launcher zeigt ältere Fassung. Vollständige Abnahme offen.",
+    "next": "Weitere Regionen und Zielgeräte prüfen.",
+    "downloads": [],
+    "evidence": [
+      "https://nachtblau-interactive.com/projekte/twilight-crown.html",
+      "https://launcher.nachtblau-interactive.com/twilight-crown-godot-web/"
+    ]
+  },
+  {
+    "slug": "gezeitenarchiv",
+    "name": "Gezeitenarchiv",
+    "category": "Spiel",
+    "status": "aktiv",
+    "technology": "Defold / Lua",
+    "activity": "17.12.2026 · GitHub 7bc4b81",
+    "published": "Kein öffentlicher Release bestätigt",
+    "development": "0.6.0",
+    "platforms": "Linux, ARM64 · Kandidaten",
+    "builds": "Linux- und ARM64-Kandidaten",
+    "media": "Runtime-Aufnahmen und Video lokal",
+    "website": "https://nachtblau-interactive.com/projekte/gezeitenarchiv",
+    "issues": "Kampagne und Plattformabnahme unvollständig.",
+    "next": "Spiel- und Plattformabnahme abschließen.",
+    "downloads": [],
+    "evidence": [
+      "https://nachtblau-interactive.com/projekte/gezeitenarchiv.html"
+    ]
+  },
+  {
+    "slug": "bluepole-grand-prix",
+    "name": "Bluepole Grand Prix",
+    "category": "Spiel",
+    "status": "ungeklaert",
+    "technology": "Web / JavaScript",
+    "activity": "05.08.2026 · historischer Webspace-Abgleich",
+    "published": "Launcher nennt 0.1.0; Freigabe ungeklärt",
+    "development": "Unbekannt",
+    "platforms": "Browser",
+    "builds": "Historische Webdateien",
+    "media": "Keine geprüften Medien",
+    "website": "https://launcher.nachtblau-interactive.com/bluepole/",
+    "issues": "Launcher kennzeichnet den Eintrag als neu, ohne aktuellen Nachweis.",
+    "next": "Projektverantwortliche nach Status und Freigabe fragen.",
+    "downloads": [],
+    "evidence": [
+      "https://launcher.nachtblau-interactive.com/bluepole/"
+    ]
+  },
+  {
+    "slug": "iron-front",
+    "name": "Iron Front",
+    "category": "Spiel",
+    "status": "ungeklaert",
+    "technology": "Webprojekt",
+    "activity": "23.08.2026 · Git-Branch-Synchronisierung",
+    "published": "Seite nennt Update 0.4.3; Release ungeklärt",
+    "development": "Unbekannt",
+    "platforms": "Browser-Präsentation",
+    "builds": "Historische Webdateien",
+    "media": "Keine separat geprüften Medien",
+    "website": "https://iron-front.nachtblau-interactive.com/",
+    "issues": "Seite nennt Stahlhafen Studios. Eigentümerschaft und aktuelle Aktivität offen.",
+    "next": "Zuordnung und Entwicklungsstatus bestätigen.",
+    "downloads": [],
+    "evidence": [
+      "https://iron-front.nachtblau-interactive.com/"
+    ]
+  },
+  {
+    "slug": "polaris-os",
+    "name": "Polaris OS",
+    "category": "Systemprojekt",
+    "status": "ungeklaert",
+    "technology": "XNU / Darwin · laut Projektseite",
+    "activity": "17.11.2026 · Projektseite",
+    "published": "Kein getestetes stabiles Release bestätigt",
+    "development": "Technischer Vorabstand",
+    "platforms": "x86_64 · Zielstand unbestätigt",
+    "builds": "Boot- und Recovery-Prüfstände",
+    "media": "Projektseitige Abbildungen",
+    "website": "https://nachtblau-interactive.com/polaris-os/",
+    "issues": "Boot- und Recovery-Prüfungen offen.",
+    "next": "Technischen Stand und Freigabe dokumentieren.",
+    "downloads": [],
+    "evidence": [
+      "https://nachtblau-interactive.com/polaris-os/"
+    ]
+  },
+  {
+    "slug": "hybrixon",
+    "name": "Hybrixon",
+    "category": "Social-Plattform",
+    "status": "ungeklaert",
+    "technology": "PHP / SQLite · Symfony-Pilot",
+    "activity": "26.11.2026 · GitHub Pilot",
+    "published": "Social-Portal erreichbar; Versionsnummer unbestätigt",
+    "development": "Isolierter Symfony-Health-Pilot",
+    "platforms": "Web",
+    "builds": "Portal-Quellstand und Pilot",
+    "media": "Keine separat geprüften Medien",
+    "website": "https://hybrixon.com/",
+    "issues": "Separate Engine und deren Architektur sind nicht belegt.",
+    "next": "Aktivität des Portals und eigenständige Engine klären.",
+    "downloads": [],
+    "evidence": [
+      "https://hybrixon.com/"
+    ]
+  },
+  {
+    "slug": "lumina",
+    "name": "NachtBlau Lumina",
+    "category": "Spiel / Server",
+    "status": "ungeklaert",
+    "technology": "Minecraft Java / Bedrock · Geyser / Floodgate",
+    "activity": "15.11.2026 · Android-Artefakt-Historie",
+    "published": "Browserseite nennt Alpha 0.5",
+    "development": "Aktueller Entwicklungsstand offen",
+    "platforms": "Java, Bedrock, Browser",
+    "builds": "Historische Android- und Browser-Artefakte",
+    "media": "Keine separat geprüften Medien",
+    "website": "https://nachtblau-interactive.com/lumina/",
+    "issues": "Öffentliche Bedrock-Erreichbarkeit nicht bestätigt.",
+    "next": "Betrieb getrennt von Entwicklungsstatus prüfen; keine Serveradresse ergänzen.",
+    "downloads": [],
+    "evidence": [
+      "https://nachtblau-interactive.com/lumina/"
+    ]
+  },
+  {
+    "slug": "screen-and-play",
+    "name": "NachtBlau Screen & Play",
+    "category": "Redaktion",
+    "status": "ungeklaert",
+    "technology": "Web / redaktioneller Nachrichtenfeed",
+    "activity": "17.12.2026 · Webintegration",
+    "published": "Redaktionsseite verfügbar",
+    "development": "Webintegration 17.12.2026",
+    "platforms": "Web",
+    "builds": "Statische Redaktion und Feed",
+    "media": "Keine separat geprüften Medien",
+    "website": "https://nachtblau-interactive.com/screen-play.html",
+    "issues": "Geplanter Rhythmus Mittwoch, Freitag, Sonntag. Eigene laufende Beiträge nicht belegt.",
+    "next": "Redaktionelle Veröffentlichungen separat bestätigen.",
+    "downloads": [],
+    "evidence": [
+      "https://nachtblau-interactive.com/screen-play.html"
+    ]
+  },
+  {
+    "slug": "space-striker-3d",
+    "name": "Space Striker 3D",
+    "category": "Spiel",
+    "status": "ungeklaert",
+    "technology": "Godot",
+    "activity": "05.09.2026 · itch.io-Update",
+    "published": "0.1.0 · itch.io",
+    "development": "Kein neuerer Stand belegt",
+    "platforms": "Windows",
+    "builds": "Windows-Paket 54 MB laut itch.io",
+    "media": "Screenshots auf itch.io",
+    "website": "https://nachtblau-interactive.itch.io/space-striker-3d",
+    "issues": "Downloadzugang und Binärintegrität nicht unabhängig geprüft.",
+    "next": "Aktivität und Downloadfreigabe klären.",
+    "downloads": [],
+    "evidence": [
+      "https://nachtblau-interactive.itch.io/space-striker-3d",
+      "https://nachtblau-interactive.itch.io/"
+    ]
+  },
+  {
+    "slug": "nightscope",
+    "name": "NightScope",
+    "category": "Spiel",
+    "status": "ungeklaert",
+    "technology": "Web / JavaScript",
+    "activity": "Historische Projektseite; Datum unbestätigt",
+    "published": "Alpha v1.0 laut Präsentation",
+    "development": "Unbekannt",
+    "platforms": "Browser",
+    "builds": "Historische Webfassung",
+    "media": "Keine separat geprüften Medien",
+    "website": "https://nachtblau-interactive.com/nightscope/",
+    "issues": "Aktuelle Entwicklung und Freigabe nicht belegt.",
+    "next": "Historischen Build und Status prüfen.",
+    "downloads": [],
+    "evidence": [
+      "https://nachtblau-interactive.com/nightscope/"
+    ]
+  },
+  {
+    "slug": "symbiose",
+    "name": "Symbiose",
+    "category": "Buch & Galerie",
+    "status": "ungeklaert",
+    "technology": "Buch / Webgalerie",
+    "activity": "Bestehende Buch- und Galerieseite",
+    "published": "Band 1 · Der grüne Abgrund",
+    "development": "Unbekannt",
+    "platforms": "Buch, Web",
+    "builds": "Buch- und Galeriedaten",
+    "media": "Illustrationsgalerie",
+    "website": "https://nachtblau-interactive.com/symbiose.html",
+    "issues": "Weitere Bände und Abschlussstatus offen.",
+    "next": "Redaktionellen Status bestätigen.",
+    "downloads": [],
+    "evidence": [
+      "https://nachtblau-interactive.com/symbiose.html"
+    ]
+  },
+  {
+    "slug": "auralis-os",
+    "name": "Auralis OS",
+    "category": "Systemprojekt",
+    "status": "ungeklaert",
+    "technology": "ReactOS / x86 · laut Vorschau",
+    "activity": "17.11.2026 · Technical Preview",
+    "published": "0.1.0 Technical Preview",
+    "development": "0.1.0",
+    "platforms": "x86 · ISO",
+    "builds": "ISO und Quellarchiv, SHA-256 verifiziert",
+    "media": "Keine separat geprüften Medien",
+    "website": "https://launcher.nachtblau-interactive.com/auralis-os/",
+    "issues": "Technische Vorschau, kein stabiles Betriebssystemrelease. Boot-Test nicht wiederholt.",
+    "next": "Weitere Entwicklung und Hardwarekompatibilität klären.",
+    "downloads": [
+      {
+        "label": "Technische Vorschau (ISO, SHA-256 geprüft)",
+        "url": "https://launcher.nachtblau-interactive.com/downloads/auralis-os/AuralisOS-0.1.0-TechnicalPreview.iso"
+      },
+      {
+        "label": "Quellarchiv (SHA-256 geprüft)",
+        "url": "https://launcher.nachtblau-interactive.com/downloads/auralis-os/AuralisOS-0.1.0-Source.zip"
+      }
+    ],
+    "evidence": [
+      "https://launcher.nachtblau-interactive.com/auralis-os/"
+    ]
+  },
+  {
+    "slug": "nachtblau-crew",
+    "name": "NachtBlau Crew",
+    "category": "Community-Webanwendung",
+    "status": "aktiv",
+    "technology": "React / Vite / PHP / MySQL",
+    "activity": "17.12.2026 · Produktionsstand",
+    "published": "Produktionsstand 17.12.2026",
+    "development": "Produktionszweig vom 17.12.2026",
+    "platforms": "Web",
+    "builds": "Produktionsbuild",
+    "media": "Weboberfläche",
+    "website": "https://nachtblau-crew.de/",
+    "issues": "Echte SMTP-Zustellung nicht geprüft.",
+    "next": "Zustellung bei freigegebenem Test prüfen.",
+    "downloads": [],
+    "evidence": [
+      "https://nachtblau-crew.de/"
+    ]
+  },
+  {
+    "slug": "nachtblau-interactive",
+    "name": "NachtBlau Interactive",
+    "category": "Studio-Webseite",
+    "status": "aktiv",
+    "technology": "Astro / HTML / PHP",
+    "activity": "17.12.2026 · Produktionsstand",
+    "published": "Produktionsstand 17.12.2026",
+    "development": "Projektkatalog 2027",
+    "platforms": "Web",
+    "builds": "Statischer Build und dynamische APIs",
+    "media": "Weboberfläche",
+    "website": "https://nachtblau-interactive.com/",
+    "issues": "Manuelle Endabnahme externer Dienste offen.",
+    "next": "Monitoring und Katalogpflege fortführen.",
+    "downloads": [],
+    "evidence": [
+      "https://nachtblau-interactive.com/"
+    ]
+  },
+  {
+    "slug": "nachtblau-hub",
+    "name": "NachtBlau Hub",
+    "category": "Launcher",
+    "status": "ungeklaert",
+    "technology": "Web / Desktop / Android · historische Quellen",
+    "activity": "11.10.2026 · Git-Historie",
+    "published": "Launcher-Webstand erreichbar",
+    "development": "Unbekannt",
+    "platforms": "Web, Linux, Android · historische Stände",
+    "builds": "Historische Launcher-Artefakte",
+    "media": "Launcher-Weboberfläche",
+    "website": "https://launcher.nachtblau-interactive.com/",
+    "issues": "Einzelne Spieleinträge sind historisch oder unbestätigt.",
+    "next": "Launcher-Einträge mit freigegebenen Releases abgleichen.",
+    "downloads": [],
+    "evidence": [
+      "https://launcher.nachtblau-interactive.com/"
+    ]
+  },
+  {
+    "slug": "lumina-launcher",
+    "name": "NachtBlau Lumina Launcher",
+    "category": "Anwendung",
+    "status": "ungeklaert",
+    "technology": "Electron · historische Quelle",
+    "activity": "09.10.2026 · Git-Historie",
+    "published": "Eigenständiges Release unbestätigt",
+    "development": "Unbekannt",
+    "platforms": "Windows, Linux, macOS · Konfiguration",
+    "builds": "Historische Desktop-Quellen",
+    "media": "Keine separat geprüften Medien",
+    "website": "https://launcher.nachtblau-interactive.com/downloads/",
+    "issues": "Plattformfreigaben und ausführbare Dateien nicht verifiziert.",
+    "next": "Paketverfügbarkeit und Wartungsstatus prüfen.",
+    "downloads": [],
+    "evidence": [
+      "https://launcher.nachtblau-interactive.com/downloads/"
+    ]
+  }
+]

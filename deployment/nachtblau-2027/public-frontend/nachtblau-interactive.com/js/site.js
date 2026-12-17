@@ -1,3 +1,4 @@
+import { projects } from './project-catalog.js?v=20261217inventory';
 import { loadSiteConfig } from './config.js';
 import { buildNav, escape } from './shared.js?v=20261216r5';
 import { initCountdown } from './countdown.js';
@@ -228,19 +229,14 @@ function buildVision(cfg) {
   `).join('')}</div>`;
 }
 
-function buildProjects(cfg) {
+function buildProjects() {
   const grid = document.getElementById('project-grid');
-  const items = cfg.projects?.items;
-  if (!grid || !items) return;
-
-  grid.innerHTML = items.filter((p) => p.active && p.name === "Lumina: Infinite Frontier").map((p) => `
-    <article class="pipeline-item${p.active ? ' is-active' : ''}">
-      <div class="pipeline-item-head">
-        <span class="pipeline-status${p.active ? ' is-live' : ''}">${escape(p.status)}</span>
-        <span class="pipeline-tag">${escape(p.tag)}</span>
-      </div>
-      <strong>${escape(p.name)}</strong>
-      <p>${escape(p.description)}</p>
+  if (!grid) return;
+  grid.innerHTML = projects.filter(p => p.status === 'aktiv').map(p => `
+    <article class="pipeline-item is-active">
+      <div class="pipeline-item-head"><span class="pipeline-status is-live">Aktiv</span><span class="pipeline-tag">${escape(p.category)}</span></div>
+      <strong><a href="/projekte/${escape(p.slug)}">${escape(p.name)}</a></strong>
+      <p>${escape(p.development)}</p>
     </article>
   `).join('');
 }
