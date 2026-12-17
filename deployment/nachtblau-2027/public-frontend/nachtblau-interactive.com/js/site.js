@@ -1,4 +1,4 @@
-import { projects } from './project-catalog.js?v=20261217inventory';
+import { projects } from './project-catalog.js?v=20261217launcher';
 import { loadSiteConfig } from './config.js';
 import { buildNav, escape } from './shared.js?v=20261216r5';
 import { initCountdown } from './countdown.js';

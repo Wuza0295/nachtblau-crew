@@ -332,15 +332,40 @@
     "status": "ungeklaert",
     "technology": "Electron · historische Quelle",
     "activity": "09.10.2026 · Git-Historie",
-    "published": "Eigenständiges Release unbestätigt",
+    "published": "1.0.15 · öffentliches Downloadangebot",
     "development": "Unbekannt",
     "platforms": "Windows, Linux, macOS · Konfiguration",
-    "builds": "Historische Desktop-Quellen",
+    "builds": "Sechs Plattformpakete, SHA-256 geprüft",
     "media": "Keine separat geprüften Medien",
     "website": "https://launcher.nachtblau-interactive.com/downloads/",
-    "issues": "Plattformfreigaben und ausführbare Dateien nicht verifiziert.",
-    "next": "Paketverfügbarkeit und Wartungsstatus prüfen.",
-    "downloads": [],
+    "issues": "Plattformausführung und aktueller Wartungsstatus sind ungeprüft.",
+    "next": "Ausführung auf Zielplattformen prüfen.",
+    "downloads": [
+      {
+        "label": "Windows x64",
+        "url": "https://launcher.nachtblau-interactive.com/downloads/NachtBlau-Lumina-Launcher-1.0.15-windows-x64.zip"
+      },
+      {
+        "label": "Windows ARM64",
+        "url": "https://launcher.nachtblau-interactive.com/downloads/NachtBlau-Lumina-Launcher-1.0.15-windows-arm64.zip"
+      },
+      {
+        "label": "Linux x64",
+        "url": "https://launcher.nachtblau-interactive.com/downloads/NachtBlau-Lumina-Launcher-1.0.15-linux-x64.tar.gz"
+      },
+      {
+        "label": "Linux ARM64",
+        "url": "https://launcher.nachtblau-interactive.com/downloads/NachtBlau-Lumina-Launcher-1.0.15-linux-arm64.tar.gz"
+      },
+      {
+        "label": "macOS Apple Silicon",
+        "url": "https://launcher.nachtblau-interactive.com/downloads/NachtBlau-Lumina-Launcher-1.0.15-mac-arm64.zip"
+      },
+      {
+        "label": "macOS Intel",
+        "url": "https://launcher.nachtblau-interactive.com/downloads/NachtBlau-Lumina-Launcher-1.0.15-mac-x64.zip"
+      }
+    ],
     "evidence": [
       "https://launcher.nachtblau-interactive.com/downloads/"
     ],

@@ -126,6 +126,6 @@ export const projects = [
     "status": "ungeklaert",
     "category": "Anwendung",
     "development": "Unbekannt",
-    "published": "Eigenständiges Release unbestätigt"
+    "published": "1.0.15 · öffentliches Downloadangebot"
   }
 ];
