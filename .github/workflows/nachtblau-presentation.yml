@@ -1,7 +1,7 @@
 name: NachtBlau presentation checks
 on:
   push:
-    branches: [codex/interactive-final-20261216, codex/project-inventory-20261217]
+    branches: [codex/interactive-final-20261216, codex/project-inventory-20261217, codex/portfolio-metadata-20261217]
   pull_request:
 permissions:
   contents: read
@@ -21,5 +21,6 @@ jobs:
       - run: npm ci
       - run: npm run verify
       - run: npm run check:catalog
+      - run: node --test scripts/portfolio-head.test.mjs
       - name: Test PHP forms in isolation
         run: python3 ../interactive-backend/tests/test-forms.py

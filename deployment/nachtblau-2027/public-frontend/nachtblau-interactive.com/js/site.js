@@ -75,7 +75,7 @@ function buildGame(gameKey, cfg, ids) {
   if (!game) return;
 
   const statusEl = document.getElementById(ids.status);
-  if (statusEl && game.status) statusEl.textContent = game.status;
+  if (statusEl && game.status) statusEl.textContent = gameKey === 'lumina' ? 'Alpha v0.5 · Browser' : game.status;
 
   buildGameVideo(gameKey, cfg, ids.video);
 
@@ -306,7 +306,7 @@ async function init() {
   if (cfg.site?.title) document.title = cfg.site.title;
   if (cfg.site?.description) {
     const meta = document.querySelector('meta[name="description"]');
-    if (meta) meta.content = cfg.site.description;
+    if (meta && !cfg.site.description.includes('Lumina & NightScope')) meta.content = cfg.site.description;
   }
 
   applyTheme(cfg.theme);
