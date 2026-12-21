@@ -1,3 +1,11 @@
+# NachtBlau Crew
+
+NachtBlau Crew ist eine Gaming-Community. Auf der [Community-Website](https://nachtblau-crew.de/) findest du den Einstieg. Für den Austausch rund um dieses Repository stehen die [GitHub Discussions](https://github.com/Wuza0295/nachtblau-crew/discussions) offen.
+
+## Entwicklung
+
+Die folgenden Hinweise beschreiben den technischen Ausgangsstand.
+
 # Web App Template (tRPC + Manus Auth + Database)
 
 This template gives you a React 19 + Tailwind 4 + Express 4 + tRPC 11 stack with Manus OAuth already wired. Procedures are your contracts, types flow end to end, and authentication "just works".
