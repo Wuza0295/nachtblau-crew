@@ -422,6 +422,10 @@ function FeatureBanner() {
   );
 }
 
+function LauncherEntry() {
+  return <section className="container py-8"><Link href="/launcher"><Button size="lg"><Gamepad2 className="mr-2 h-5 w-5" />NachtBlau Launcher öffnen</Button></Link></section>;
+}
+
 function NetworkLinksSection() {
   return (
     <section className="py-16 bg-card/30 border-t border-border">
@@ -501,6 +505,7 @@ export default function Home() {
   return (
     <div>
       <HeroSection />
+      <LauncherEntry />
       <FeatureBanner />
       <FreeGamesPreview />
       <NewsPreview />

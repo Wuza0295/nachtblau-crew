@@ -29,6 +29,7 @@ import { useState } from "react";
 import { trpc } from "@/lib/trpc";
 
 const NAV_LINKS = [
+  { href: "/launcher", label: "Launcher", icon: Gamepad2 },
   { href: "/portal", label: "Social Portal", icon: Zap },
   { href: "/free-games", label: "Free Games", icon: Gift },
   { href: "/news", label: "News", icon: Newspaper },
