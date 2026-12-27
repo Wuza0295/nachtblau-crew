@@ -19,6 +19,7 @@ const projects = [
 ];
 
 const network = [
+  { name: "NachtBlau Interactive", href: SITE.interactiveUrl },
   { name: "NachtBlau Website", href: SITE.webspaceUrl },
   { name: "NachtBlau Crew auf GitHub", href: SITE.githubUrl },
   { name: "NachtBlau GitHub-Profil", href: SITE.githubOrgUrl },
