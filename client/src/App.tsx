@@ -5,6 +5,7 @@ import { Route, Switch } from "wouter";
 import ErrorBoundary from "./components/ErrorBoundary";
 import { ThemeProvider } from "./contexts/ThemeContext";
 import Home from "./pages/Home";
+import Launcher from "./pages/Launcher";
 import FreeGames from "./pages/FreeGames";
 import News from "./pages/News";
 import Forum from "./pages/Forum";
@@ -34,6 +35,7 @@ function Router() {
           <main className="flex-1">
             <Switch>
               <Route path="/" component={Home} />
+              <Route path="/launcher" component={Launcher} />
               <Route path="/free-games" component={FreeGames} />
               <Route path="/news" component={News} />
               <Route path="/forum" component={Forum} />
