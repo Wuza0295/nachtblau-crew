@@ -454,7 +454,7 @@ function NetworkLinksSection() {
                     {SITE.webspaceLabel}
                   </h3>
                   <p className="text-sm text-muted-foreground mt-0.5">
-                    Offizielle NachtBlau GbR Website
+                    Die Hauptseite von NachtBlau mit Übersicht über Projekt und Netzwerk
                   </p>
                 </div>
                 <ExternalLink className="h-4 w-4 text-muted-foreground group-hover:text-primary transition-colors" />
