@@ -59,4 +59,17 @@ describe("news.getNews", () => {
     expect(result.error).toBeNull();
     expect(result.articles).toEqual([]);
   });
+
+  it("returns empty articles when fetch rejects with a network error", async () => {
+    vi.stubGlobal(
+      "fetch",
+      vi.fn().mockRejectedValue(new TypeError("Failed to fetch"))
+    );
+
+    const caller = appRouter.createCaller(createPublicCtx());
+    const result = await caller.news.getNews({ category: "all", limit: 5 });
+
+    expect(result.error).toBeNull();
+    expect(result.articles).toEqual([]);
+  });
 });
