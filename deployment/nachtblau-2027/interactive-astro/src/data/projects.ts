@@ -14,10 +14,18 @@ export type Project = {
 
 export const projects: Project[] = [
   {
+    slug: 'nachtblau-lumina-minecraft', name: 'NachtBlau Lumina · Minecraft', category: 'Minecraft-Server',
+    status: 'Serverportal verfügbar · Spielstatus separat prüfen', group: 'available',
+    version: 'Android 2.0.0',
+    summary: 'Minecraft-Crossplay für Java und Bedrock über Geyser und Playit.',
+    detail: 'Das Spielerportal bietet getrennte Statusabfragen und Verbindungsdaten für Java und Bedrock. Die zuletzt dokumentierten Tunnel müssen im Playit-Dashboard bestätigt werden. Ein erfolgreicher Statusabruf ersetzt keinen Beitritt im Spiel.',
+    href: 'https://nachtblau-minecraft.bloodyangel0295.chatgpt.site/launcher', hrefLabel: 'Minecraft-Launcher öffnen',
+  },
+  {
     slug: 'lumina', name: 'Lumina: Infinite Frontier', category: 'Spiel',
     status: 'Alpha · Browser', group: 'available',
     summary: 'Eine Sci-Fi-Voxel-Sandbox aus dem NachtBlau-Portfolio.',
-    detail: 'Die Browserfassung ist über die bestehende Interactive-Seite erreichbar. Für Minecraft sind Java und Bedrock mit Geyser und Floodgate eingerichtet. Die öffentliche Bedrock-Erreichbarkeit ist derzeit unbestätigt.',
+    detail: 'Die Browserfassung dieses Spielprojekts ist über die bestehende Interactive-Seite erreichbar. Das Minecraft-Serverportal NachtBlau Lumina wird separat geführt.',
     version: 'Alpha v0.5', href: '/lumina/', hrefLabel: 'Browserfassung öffnen',
   },
   {
