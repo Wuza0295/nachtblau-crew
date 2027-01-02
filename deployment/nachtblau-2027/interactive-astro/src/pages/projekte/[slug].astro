@@ -14,6 +14,12 @@ const { project } = Astro.props;
       <figcaption>{project.image.caption}</figcaption>
     </figure>}
     <p class="body">{project.detail}</p>
+    {project.slug === 'nachtblau-lumina-minecraft' && <>
+      <div id="lumina-live"></div>
+      <script is:inline src="/lumina-status.js" defer></script>
+      <p class="body">Die Android-App 2.0.0 wird separat installiert. In Minecraft Bedrock Host und Port getrennt eingeben.</p>
+      <div class="actions detail-actions"><a class="button secondary" href="https://nachtblau-minecraft.bloodyangel0295.chatgpt.site/downloads/Lumina-Android.apk">Android-App herunterladen</a></div>
+    </>}
     {(project.slug === 'twilight-crown' || project.slug === 'gezeitenarchiv') && <section>
       <h2>Entwicklung und Plattformen</h2>
       <dl class="detail-facts">
